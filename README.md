@@ -44,7 +44,7 @@ This variant uses its own keys so it never overwrites the live Hourplanner data 
 | Service worker cache | `hourplanner-v2` | `life-planner-v1` |
 
 - OAuth client ID is unchanged: `591961645314-2m5saoavkt97hgkc4iebgmcus0asnrk7.apps.googleusercontent.com` (Drive `drive.appdata` scope).
-- Fresh installs start with the **61 tasks from the 2026-12-19 CSV**, saved under `life-planner.v1`.
+- Fresh installs start with the **67 planner items from the 2026-12-19 JSON export**, saved under `life-planner.v1`.
 - **First connection:** if `life-planner.json` is not in Drive yet, the app looks for an earlier **`hourplanner.json`** backup (carries it over as your planner, forces the Lull theme on the migrated copy and saves it as `life-planner.json`). If that is missing too, it falls back to the old Tasks `tasks.json` tasks. This is existing sync behaviour: signing in with a Google account that already has a Hourplanner backup will carry that backup over instead of the CSV seed.
 - If `life-planner.json` exists and this device has fresh local edits, you get the same choice as before: download Drive or keep this device and upload.
 - **Settings → Google Drive sync** gives you **Sync now**, **Upload this device**, **Download from Drive** and **Sign out**.
@@ -71,8 +71,12 @@ life-planner/
 
 ## Moved data kept intact
 
-- **61 tasks from `tasks-2026-12-19.csv`** (seed for fresh installs): **19 open / 42 completed**, with due dates, due times (4 tasks), priorities, areas, 8 project names, notes, completion dates and estimates preserved. The 10-minute estimate for “Send Stock Ledger to CA Sancheti Sir” is kept.
-- **Repeat notes** from matching earlier tasks (daily reading, monthly reminders/SIP/tally tasks) are preserved where the same task and due date exist.
+- **67 planner items from `tasks-2026-12-19.json`** (default seed for fresh installs): **65 tasks + 2 project boxes** (the unused “Renew MPCB certificate” and “Search for Aluminium Scrap Vendors” projects become top-level items) — **24 open / 43 completed**.
+  - Preserves due dates, priorities, areas, 10 project names, notes, completion dates and the 10-minute estimate for “Send Stock Ledger to CA Sancheti Sir”.
+  - Due times for 4 tasks are preserved and editable: `12:50`, `13:00`, `13:00`, `17:00`.
+  - The 2 sub-tasks (“Get Documents from Navnath sir from CA Office” and “Prepare Sample Approval Request Draft on Letterhead of 3 Firms”) keep a “Sub-task of: …” note.
+  - 23 repeating tasks keep their repeat notes (daily reading, monthly reminders/SIP/tally tasks).
+  - Includes the Indian Overseas Bank Loan tasks and the latest statuses from the JSON export.
 - **Rupee-first money:** default currency **₹** everywhere (quick capture, Money, budgets, expenses, goals), sample budget **₹45,000**. Other currencies remain in Settings.
 - All 36 trophies, goals & garden simulator, journal, care, notes, library, vision board, weekly reset, week plan, calendar, PWA/offline and keyboard shortcuts (`N` capture · `1` Today · `2` Calendar · `3` Tasks · `4` Journal · `5` Money · `H` Habits · `Esc` close).
 
