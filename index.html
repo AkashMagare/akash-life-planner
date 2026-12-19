@@ -4111,7 +4111,7 @@ function replaceLegacyTasks(legacyData) {
 state = loadState();
 
 function seedState() {
-  const s = emptyState('Alex');
+  const s = emptyState('Friend');
   const now = new Date(); const t = dateKey(now);
   const d = n => shiftKey(t, n);
   const year = now.getFullYear(); const ym = t.slice(0, 7);
@@ -6560,7 +6560,7 @@ function importData(input) {
 }
 function resetDemo() {
   if (!confirm('Reload the sample planner? Everything currently on this device will be replaced by a fresh sample planner (moved tasks, sample week, and ₹ amounts).' + (signedIn() ? '\n\nYou are signed in with Google, so your Drive copy will be replaced too.' : ''))) return;
-  const name = state.profile.name; state = seedState(); if (name && name !== 'Alex') state.profile.name = name;
+  const name = state.profile.name; state = seedState(); if (name && name !== 'Friend') state.profile.name = name;
   resetUiVolatile(); applyTheme(); checkTrophies(false); persist(); ui.view = 'today'; go('today'); markDirty(); persist(); toast('Moved tasks restored — sample planner reloaded.', '🌿');
 }
 function startFresh() {
