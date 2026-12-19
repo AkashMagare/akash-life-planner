@@ -69,7 +69,7 @@ life-planner/
 └─ README.md
 ```
 
-## Moved data kept intact
+## Default task list (2026-12-19 JSON)
 
 - **67 planner items from `tasks-2026-12-19.json`** (default seed for fresh installs): **65 tasks + 2 project boxes** (the unused “Renew MPCB certificate” and “Search for Aluminium Scrap Vendors” projects become top-level items) — **24 open / 43 completed**.
   - Preserves due dates, priorities, areas, 10 project names, notes, completion dates and the 10-minute estimate for “Send Stock Ledger to CA Sancheti Sir”.
