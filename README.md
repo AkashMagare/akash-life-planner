@@ -13,7 +13,7 @@ This folder is the **Life Planner** build: the earlier Hourplanner app with the 
 - **Custom wide Today dashboard** inspired by the reference video:
   - big date + live clock (click it for **Pause** / **Reset**), greeting, level badge
   - recessed “current/next block” pill with calendar and add-event shortcuts
-  - **focus dial** with live progress arc, hand, 25/50 min durations — tap the dial or focus pill to start / pause
+  - **focus dial** with live progress arc, hand and small duration caption, 25/50 min duration chips and **Begin focus** / **Reset** buttons (tapping the dial also starts or pauses)
   - **liquid ambience blob** with 4 generative Web Audio soundscapes (Rainfall, Window rain, Ocean hush, Night static) and previous / play-pause / next controls; the blob only melts while playing and the sound stops when you leave Today
   - **Today’s intention** line and three **at-a-glance** counters (events, tasks due, habits) inside the hero on wide screens
   - tappable **liquid water vessel** (tap a height to set today’s glasses), **Breathe** orb linking to Care, one-hour **Do not disturb** switch and a **day-streak ring** linking to Habits
