@@ -30,7 +30,7 @@ ul{margin:0;padding:0;list-style:none}
 ::selection{background:#c25d3c;color:#fff8ef}
 
 /* ═══════════════════════════════════════════════════════════
-   HOURPLANNER APP
+   LIFE PLANNER APP
    ═══════════════════════════════════════════════════════════ */
 .app{
   --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
@@ -2710,1308 +2710,203 @@ body[data-app-theme] .modal-root,body[data-app-theme] .toasts,body[data-app-them
 <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
 
 <script>
-/* Live export from Tasks - 2026-12-19 JSON (65 tasks + 10 projects) - user-owned data */
-const LEGACY_SEED = {
- "format": "tasks",
- "version": 4,
- "exportedAt": "2026-12-19T12:01:47.430Z",
- "tasks": [
-  {
-   "id": "mwsvtbvew7eqb5",
-   "title": "Compare Ledgers and sent to CA Sancheti Sir for Analysis",
-   "remarks": "Goyam Auto, Wheel & Metal Engg. Unit",
-   "due": "2026-11-23",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mwsvpjqwm2wtzo",
-   "order": 1,
-   "recur": null,
-   "createdAt": "2026-11-23T06:25:34.298Z",
-   "doneAt": "2026-11-23T07:49:28.718Z",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwsvuohmlf08js",
-   "title": "Give All Pending Documents of Shramtej Alloy Industries to GEM Advisor",
-   "remarks": "",
-   "due": "2026-11-23",
-   "pri": 1,
-   "area": "business",
-   "status": "done",
-   "projectId": "mwsvqiol1g7blp",
-   "order": 1,
-   "createdAt": "2026-11-23T06:26:37.306Z",
-   "doneAt": "2026-11-23T12:27:20.167Z",
-   "recur": null,
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwsvvjq6o6f83z",
-   "title": "Collect Sample Approval from HOD of Anatomy",
-   "remarks": "",
-   "due": "2026-11-26",
-   "pri": 1,
-   "area": "business",
-   "status": "done",
-   "projectId": "mwsvqiol1g7blp",
-   "order": 2,
-   "createdAt": "2026-11-23T06:27:17.790Z",
-   "doneAt": "2026-11-27T16:18:23.141Z",
-   "recur": null,
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwsvvytyr4hta3",
-   "title": "Get Documents from Navnath sir from CA Office",
-   "remarks": "",
-   "due": "2026-11-23",
-   "pri": 1,
-   "area": "business",
-   "status": "todo",
-   "projectId": "mwsvqiol1g7blp",
-   "parentId": "mwsvuohmlf08js",
-   "order": 1,
-   "createdAt": "2026-11-23T06:27:37.366Z",
-   "doneAt": null,
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwsvwl5p4wtuja",
-   "title": "Prepare Sample Approval Request Draft on Letterhead of 3 Firms",
-   "remarks": "",
-   "due": "2026-11-23",
-   "pri": 1,
-   "area": "business",
-   "status": "todo",
-   "projectId": "mwsvqiol1g7blp",
-   "parentId": "mwsvvjq6o6f83z",
-   "order": 1,
-   "createdAt": "2026-11-23T06:28:06.301Z",
-   "doneAt": null,
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwsw0m0yk466dk",
-   "title": "Complete Reading Pscycho Cybernatics",
-   "remarks": "Read Daily 2 Chapter",
-   "due": "2026-11-23",
-   "pri": 3,
-   "area": "hobby",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1d"
-   },
-   "createdAt": "2026-11-23T06:31:14.050Z",
-   "doneAt": "2026-12-07T12:32:00.585Z",
-   "recurSpawned": true,
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwsyubji2xupa5",
-   "title": "Provide Ledgers to CA Anand Totla Sir",
-   "remarks": "Goyam Auto, Goyam Wheel, Metal Engg. Unit",
-   "due": "2026-11-23",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mwsvpjqwm2wtzo",
-   "order": 2,
-   "createdAt": "2026-11-23T07:50:19.374Z",
-   "doneAt": "2026-11-26T12:46:01.272Z",
-   "recur": null,
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwsyz0iyg9ydpy",
-   "title": "Get Bonds from Market for Documentation",
-   "remarks": "for Non Black Listed & Non Conviction",
-   "due": "2026-11-23",
-   "pri": 2,
-   "area": "business",
-   "status": "done",
-   "projectId": "mwsvqiol1g7blp",
-   "order": 3,
-   "recur": null,
-   "createdAt": "2026-11-23T07:53:58.378Z",
-   "doneAt": "2026-11-23T12:26:53.152Z",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwsz0ebimrgpig",
-   "title": "Payment to GEM Advisor",
-   "remarks": "20K now 40K after completion",
-   "due": "2026-11-23",
-   "pri": 2,
-   "area": "business",
-   "status": "done",
-   "projectId": "mwsvqiol1g7blp",
-   "order": 4,
-   "recur": null,
-   "createdAt": "2026-11-23T07:55:02.910Z",
-   "doneAt": "2026-11-26T12:46:16.653Z",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwt8qcwcc74wsl",
-   "title": "Give All Pending Documents of Shramtej Alloy Industries to GEM Advisor (copy)",
-   "remarks": "",
-   "due": "2026-11-24",
-   "pri": 1,
-   "area": "business",
-   "status": "done",
-   "projectId": "mwsvqiol1g7blp",
-   "order": 5,
-   "createdAt": "2026-11-23T12:27:10.668Z",
-   "doneAt": "2026-11-24T08:08:33.732Z",
-   "recur": null,
-   "recurSpawned": false,
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwt8r9ssfuum64",
-   "title": "Give All Sample Approval Collected from HOD to GEM Advisor",
-   "remarks": "Collect 3 Sample Approvals from HOD of Anatomy and give it to GEM Advisor for Bid Participation",
-   "due": "2026-11-26",
-   "pri": 1,
-   "area": "business",
-   "status": "done",
-   "projectId": "mwsvqiol1g7blp",
-   "order": 6,
-   "createdAt": "2026-11-23T12:27:53.308Z",
-   "doneAt": "2026-11-27T16:18:25.059Z",
-   "recur": null,
-   "recurSpawned": false,
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwudo1xfn19gkq",
-   "title": "Get Debit Note from Shivoy Minerals for Bill No. 138",
-   "remarks": "",
-   "due": "2026-12-14",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "createdAt": "2026-11-24T07:33:07.395Z",
-   "doneAt": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "updatedAt": 1797233900161
-  },
-  {
-   "id": "mwueexxdaes19s",
-   "title": "Submit Documents of Bhagwan Pagare for Death Certificate",
-   "remarks": "",
-   "due": "2026-12-14",
-   "pri": 1,
-   "area": "personal",
-   "status": "todo",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "createdAt": "2026-11-24T07:54:01.921Z",
-   "doneAt": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "updatedAt": 1797233900161
-  },
-  {
-   "id": "mwuen0jbogt8up",
-   "title": "Provide Registry Scanned copy to Harun Patel",
-   "remarks": "Karodi Registry with Correction Deed",
-   "due": "2026-11-24",
-   "pri": 3,
-   "area": "job",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "createdAt": "2026-11-24T08:00:18.551Z",
-   "doneAt": "2026-11-24T08:08:36.715Z",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwxjw5osisr6pt",
-   "title": "Contact AO Sir for Query on Tender",
-   "remarks": "",
-   "due": "2026-11-26",
-   "pri": 1,
-   "area": "business",
-   "status": "done",
-   "projectId": "mwsvqiol1g7blp",
-   "order": 7,
-   "recur": null,
-   "createdAt": "2026-11-26T12:50:41.740Z",
-   "doneAt": "2026-11-27T16:18:26.740Z",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwz6qz095orqrn",
-   "title": "Contact More Sir From Latur for New Order",
-   "remarks": "",
-   "due": "2026-12-16",
-   "pri": 1,
-   "area": "business",
-   "status": "todo",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "createdAt": "2026-11-27T16:18:17.145Z",
-   "doneAt": null,
-   "updatedAt": 1797255181114,
-   "dueTime": "",
-   "est": null,
-   "tags": [],
-   "pinned": false
-  },
-  {
-   "id": "mx00pkrzlvz6oy",
-   "title": "Provide Stock Statement from June to Aug to CA Sancheti",
-   "remarks": "",
-   "due": "2026-11-28",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mwsvpjqwm2wtzo",
-   "order": 3,
-   "recur": null,
-   "createdAt": "2026-11-28T06:17:00.527Z",
-   "doneAt": "2026-11-28T06:22:18.289Z",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mx00w59o7hus89",
-   "title": "Enquire about gst filling of shreetej ent. to CA Jawale",
-   "remarks": "",
-   "due": "2026-12-16",
-   "pri": 2,
-   "area": "job",
-   "status": "done",
-   "projectId": "mx00vm1s4zf99e",
-   "order": 1,
-   "recur": null,
-   "createdAt": "2026-11-28T06:22:07.020Z",
-   "doneAt": "2026-12-16T10:41:43.740Z",
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "updatedAt": 1797417703740,
-   "dueTime": ""
-  },
-  {
-   "id": "mx055geg4uwjv7",
-   "title": "Give Debit Note to Elicast for Bill No. 2869",
-   "remarks": "",
-   "due": "2026-11-28",
-   "pri": 2,
-   "area": "job",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "createdAt": "2026-11-28T08:21:19.816Z",
-   "doneAt": "2026-11-30T12:31:13.410Z",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mx2padvac4nj5a",
-   "title": "Get Copies of Registry from VK of Navkar and Gurukrupa",
-   "remarks": "",
-   "due": "2026-11-30",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "createdAt": "2026-11-30T03:20:34.486Z",
-   "doneAt": "2026-12-06T09:09:18.342Z",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mx2pb726s8zc2o",
-   "title": "Sent Soft Copies of Registry Documents to CANARA Bank",
-   "remarks": "",
-   "due": "2026-11-30",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "createdAt": "2026-11-30T03:21:12.318Z",
-   "doneAt": "2026-12-06T09:09:19.690Z",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mx2pbyjyl9xup8",
-   "title": "Create Debit note for Elicast and send it",
-   "remarks": "",
-   "due": "2026-11-30",
-   "pri": 2,
-   "area": "job",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "createdAt": "2026-11-30T03:21:47.950Z",
-   "doneAt": "2026-11-30T12:30:24.148Z",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mx2z2azwkq81fu",
-   "title": "Collect Documents for Union Transfer",
-   "remarks": "",
-   "due": "2026-12-21",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "mx2z1q8rycjcvt",
-   "order": 1,
-   "recur": null,
-   "createdAt": "2026-11-30T07:54:13.677Z",
-   "doneAt": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "updatedAt": 1797255167894
-  },
-  {
-   "id": "mx38x2mqeqffgy",
-   "title": "Make Eway Bills for the Debit Notes",
-   "remarks": "",
-   "due": "2026-12-02",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "createdAt": "2026-11-30T12:30:05.714Z",
-   "doneAt": "2026-12-06T09:09:24.213Z",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mxcxibdwfsqzp5",
-   "title": "Give Registry Copy to Talathi of Karodi for Gurukrupa",
-   "remarks": "",
-   "due": "2026-12-21",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-07T07:08:23.204Z",
-   "doneAt": null,
-   "updatedAt": 1797496283169,
-   "dueTime": ""
-  },
-  {
-   "id": "mxcymke3098bcy",
-   "title": "Payment for Medical Purchase",
-   "remarks": "",
-   "due": "2026-12-15",
-   "pri": 1,
-   "area": "business",
-   "status": "todo",
-   "projectId": "mwsvqiol1g7blp",
-   "order": 8,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-07T07:39:41.115Z",
-   "doneAt": null,
-   "updatedAt": 1797255127199
-  },
-  {
-   "id": "mxd92hxliphzf4",
-   "title": "Complete Reading Pscycho Cybernatics",
-   "remarks": "Read Daily 2 Chapter",
-   "due": "2026-11-24",
-   "pri": 3,
-   "area": "hobby",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1d"
-   },
-   "createdAt": "2026-12-07T12:32:00.585Z",
-   "doneAt": "2026-12-07T12:32:02.067Z",
-   "recurSpawned": true,
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mxd92j2r3o6fag",
-   "title": "Complete Reading Pscycho Cybernatics",
-   "remarks": "Read Daily 2 Chapter",
-   "due": "2026-12-08",
-   "pri": 3,
-   "area": "hobby",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1d"
-   },
-   "createdAt": "2026-12-07T12:32:02.067Z",
-   "doneAt": "2026-12-10T02:38:23.630Z",
-   "recurSpawned": true,
-   "updatedAt": 1796870303630
-  },
-  {
-   "id": "mxd9zo0lqf6svd",
-   "title": "Update GST to Add Copper HSN Codes",
-   "remarks": "",
-   "due": "2026-12-14",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-07T12:57:48.117Z",
-   "doneAt": "2026-12-14T12:40:22.123Z",
-   "updatedAt": 1797252022123
-  },
-  {
-   "id": "mxe3fjqfled9d0",
-   "title": "Change Window Mesh way home",
-   "remarks": "",
-   "due": "2026-12-19",
-   "pri": 2,
-   "area": "personal",
-   "status": "todo",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T02:41:57.927Z",
-   "doneAt": null,
-   "updatedAt": 1797660568425,
-   "dueTime": ""
-  },
-  {
-   "id": "mxed8ilaeaevoy",
-   "title": "Send Stock Ledger to CA Sancheti Sir",
-   "remarks": "31st Aug, 2026 for Stock Audit",
-   "due": "2026-12-08",
-   "dueTime": "12:50",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mwsvpjqwm2wtzo",
-   "order": 4,
-   "recur": null,
-   "est": 10,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:16:26.013Z",
-   "updatedAt": 1796714786443,
-   "doneAt": "2026-12-08T07:26:26.442Z"
-  },
-  {
-   "id": "mxedo5hi3paxfs",
-   "title": "Send Tally Data to CA Office",
-   "remarks": "",
-   "due": "2026-12-08",
-   "dueTime": "13:00",
-   "pri": 1,
-   "area": "hobby",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:28:35.526Z",
-   "updatedAt": 1796870287190,
-   "doneAt": "2026-12-10T02:38:07.190Z",
-   "recurSpawned": true
-  },
-  {
-   "id": "mxedoqiqy3o082",
-   "title": "Send Stock Statement to Bank",
-   "remarks": "",
-   "due": "2026-12-16",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:29:02.786Z",
-   "updatedAt": 1797588824001,
-   "doneAt": "2026-12-18T10:13:44.001Z",
-   "recurSpawned": true
-  },
-  {
-   "id": "mxedppoew156oh",
-   "title": "Pay Car Loan EMI",
-   "remarks": "",
-   "due": "2026-12-08",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:29:48.350Z",
-   "updatedAt": 1796870292415,
-   "doneAt": "2026-12-10T02:38:12.415Z"
-  },
-  {
-   "id": "mxeduodq0qrlz1",
-   "title": "Transfer 2.25L to AXIS Bank through Saraswat Bank for Bajaj and Mahindra EMI",
-   "remarks": "Bajaj - 1,56,000 & Mahindra - 65,000",
-   "due": "2026-11-28",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxedr0dzgoxi00",
-   "order": 1,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:33:39.950Z",
-   "updatedAt": 1796715353142,
-   "doneAt": "2026-12-08T07:35:53.142Z",
-   "recurSpawned": true
-  },
-  {
-   "id": "mxedvlweji3l0v",
-   "title": "Sent 22K to Sarswat Account for Home Loan EMI",
-   "remarks": "",
-   "due": "2026-11-04",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxedr0dzgoxi00",
-   "order": 2,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:34:23.390Z",
-   "updatedAt": 1796715356074,
-   "doneAt": "2026-12-08T07:35:56.074Z",
-   "recurSpawned": true
-  },
-  {
-   "id": "mxedw7izfw6uit",
-   "title": "Send 1 Lac to Saraswat for SIP",
-   "remarks": "",
-   "due": "2026-11-09",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxedr0dzgoxi00",
-   "order": 3,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:34:51.419Z",
-   "updatedAt": 1796715366772,
-   "doneAt": "2026-12-08T07:36:06.772Z",
-   "recurSpawned": true
-  },
-  {
-   "id": "mxedwuimix71l7",
-   "title": "Send 35K to Shreetej Account for EMI",
-   "remarks": "",
-   "due": "2026-11-13",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxedr0dzgoxi00",
-   "order": 4,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:35:21.214Z",
-   "updatedAt": 1796715368555,
-   "doneAt": "2026-12-08T07:36:08.555Z",
-   "recurSpawned": true
-  },
-  {
-   "id": "mxedxj5iixx8km",
-   "title": "Transfer 2.25L to AXIS Bank through Saraswat Bank for Bajaj and Mahindra EMI",
-   "remarks": "Bajaj - 1,56,000 & Mahindra - 65,000",
-   "due": "2026-12-28",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "mxedr0dzgoxi00",
-   "order": 5,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:35:53.142Z",
-   "updatedAt": 1796715353142,
-   "doneAt": null,
-   "recurSpawned": false
-  },
-  {
-   "id": "mxedxleywwxltb",
-   "title": "Sent 22K to Sarswat Account for Home Loan EMI",
-   "remarks": "",
-   "due": "2026-12-04",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxedr0dzgoxi00",
-   "order": 6,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:35:56.074Z",
-   "updatedAt": 1796715378472,
-   "doneAt": "2026-12-08T07:36:18.472Z",
-   "recurSpawned": true
-  },
-  {
-   "id": "mxedxto48zo2xr",
-   "title": "Send 1 Lac to Saraswat for SIP",
-   "remarks": "",
-   "due": "2026-12-09",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxedr0dzgoxi00",
-   "order": 7,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:36:06.772Z",
-   "updatedAt": 1796870295493,
-   "doneAt": "2026-12-10T02:38:15.493Z",
-   "recurSpawned": true
-  },
-  {
-   "id": "mxedxv1nr3nwpl",
-   "title": "Send 35K to Shreetej Account for EMI",
-   "remarks": "",
-   "due": "2026-12-14",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxedr0dzgoxi00",
-   "order": 8,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:36:08.555Z",
-   "updatedAt": 1797245717399,
-   "doneAt": "2026-12-14T10:55:17.399Z",
-   "recurSpawned": true
-  },
-  {
-   "id": "mxedy2p4kp3jy0",
-   "title": "Sent 22K to Sarswat Account for Home Loan EMI",
-   "remarks": "",
-   "due": "2027-01-04",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "mxedr0dzgoxi00",
-   "order": 9,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-08T07:36:18.472Z",
-   "updatedAt": 1796715378472,
-   "doneAt": null,
-   "recurSpawned": false
-  },
-  {
-   "id": "mxgy6b12hinhyy",
-   "title": "Send Tally Data to CA Office",
-   "remarks": "",
-   "due": "2027-01-08",
-   "dueTime": "13:00",
-   "pri": 1,
-   "area": "hobby",
-   "status": "todo",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-10T02:38:07.190Z",
-   "updatedAt": 1796870287190,
-   "doneAt": null,
-   "recurSpawned": false
-  },
-  {
-   "id": "mxgy6hfpv9544h",
-   "title": "Send 1 Lac to Saraswat for SIP",
-   "remarks": "",
-   "due": "2027-01-09",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "mxedr0dzgoxi00",
-   "order": 10,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-10T02:38:15.493Z",
-   "updatedAt": 1796870295493,
-   "doneAt": null,
-   "recurSpawned": false
-  },
-  {
-   "id": "mxgy6npqq33hpo",
-   "title": "Complete Reading Pscycho Cybernatics",
-   "remarks": "Read Daily 2 Chapter",
-   "due": "2026-12-14",
-   "pri": 3,
-   "area": "hobby",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1d"
-   },
-   "createdAt": "2026-12-10T02:38:23.630Z",
-   "doneAt": "2026-12-14T10:55:36.171Z",
-   "recurSpawned": true,
-   "updatedAt": 1797245736171
-  },
-  {
-   "id": "mxn5okhc6c2at8",
-   "title": "Sent Company Documents to Rajput Sir",
-   "remarks": "",
-   "due": "2026-12-14",
-   "dueTime": "17:00",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-14T10:54:53.616Z",
-   "updatedAt": 1797250557742,
-   "doneAt": "2026-12-14T12:15:57.742Z"
-  },
-  {
-   "id": "mxn5p2tzgec8v7",
-   "title": "Send 35K to Shreetej Account for EMI",
-   "remarks": "",
-   "due": "2027-01-14",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "mxedr0dzgoxi00",
-   "order": 11,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-14T10:55:17.400Z",
-   "updatedAt": 1797245717400,
-   "doneAt": null,
-   "recurSpawned": false
-  },
-  {
-   "id": "mxn5phbfzsb5ec",
-   "title": "Complete Reading Pscycho Cybernatics",
-   "remarks": "Read Daily 2 Chapter",
-   "due": "2026-12-15",
-   "pri": 3,
-   "area": "hobby",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1d"
-   },
-   "createdAt": "2026-12-14T10:55:36.171Z",
-   "doneAt": "2026-12-16T10:31:17.099Z",
-   "recurSpawned": true,
-   "updatedAt": 1797417077099
-  },
-  {
-   "id": "mxn9s1ip1ba7h2",
-   "title": "Check Copper Scrap HSN Code Status on GST Portal",
-   "remarks": "",
-   "due": "2026-12-21",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-14T12:49:34.129Z",
-   "updatedAt": 1797252574129,
-   "doneAt": null
-  },
-  {
-   "id": "mxnbnliupsfebu",
-   "title": "Get Nice Dress for My little Princess",
-   "remarks": "",
-   "due": "2026-12-14",
-   "dueTime": "",
-   "pri": 2,
-   "area": "personal",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-14T13:42:06.006Z",
-   "updatedAt": 1797276689370,
-   "doneAt": "2026-12-14T19:31:29.370Z"
-  },
-  {
-   "id": "mxpzom3jcaq6be",
-   "title": "Provide LOD to Hire Sir over Email",
-   "remarks": "",
-   "due": "2026-12-14",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxpznyfdta2omz",
-   "order": 1,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-16T10:30:16.543Z",
-   "updatedAt": 1797417020638,
-   "doneAt": "2026-12-16T10:30:20.638Z"
-  },
-  {
-   "id": "mxpzpaf1bbg8d9",
-   "title": "Fill Customer Details for Kotak Loan",
-   "remarks": "",
-   "due": "2026-12-16",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxpznyfdta2omz",
-   "order": 2,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-16T10:30:48.061Z",
-   "updatedAt": 1797417069461,
-   "doneAt": "2026-12-16T10:31:09.461Z"
-  },
-  {
-   "id": "mxpzpwtnf1g6d6",
-   "title": "Complete Reading Pscycho Cybernatics",
-   "remarks": "Read Daily 2 Chapter",
-   "due": "2026-12-16",
-   "pri": 3,
-   "area": "hobby",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1d"
-   },
-   "createdAt": "2026-12-16T10:31:17.100Z",
-   "doneAt": "2026-12-19T06:09:19.921Z",
-   "recurSpawned": true,
-   "updatedAt": 1797660559922
-  },
-  {
-   "id": "mxpzrcdfi0ctvl",
-   "title": "Cancel Bill No. 157 & 158 due material rejection from Goyam Auto",
-   "remarks": "",
-   "due": "2026-12-16",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-16T10:32:23.907Z",
-   "updatedAt": 1797417643776,
-   "doneAt": "2026-12-16T10:40:43.776Z"
-  },
-  {
-   "id": "mxpzy6ugkvfk8h",
-   "title": "Contact CA for Computation of Income and Balance Sheet Update",
-   "remarks": "",
-   "due": "2026-12-14",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxpznyfdta2omz",
-   "order": 3,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-16T10:37:43.336Z",
-   "updatedAt": 1797417468158,
-   "doneAt": "2026-12-16T10:37:48.158Z"
-  },
-  {
-   "id": "mxr559xee3fnq4",
-   "title": "Organise Wardrobe",
-   "remarks": "",
-   "due": "",
-   "dueTime": "",
-   "pri": 2,
-   "area": "personal",
-   "status": "todo",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1d"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-17T05:50:58.178Z",
-   "updatedAt": 1797486658178,
-   "doneAt": null
-  },
-  {
-   "id": "mxsp4zvakte651",
-   "title": "Send Company Documents to Jitin Sasture",
-   "remarks": "",
-   "due": "",
-   "dueTime": "",
-   "pri": 2,
-   "area": "hobby",
-   "status": "todo",
-   "projectId": "",
-   "order": 0,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-18T07:58:23.637Z",
-   "updatedAt": 1797580703638,
-   "doneAt": null
-  },
-  {
-   "id": "mxstz1kxmoam1h",
-   "title": "Send Stock Statement to Bank",
-   "remarks": "",
-   "due": "2027-01-16",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1m"
-   },
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-18T10:13:44.002Z",
-   "updatedAt": 1797588824002,
-   "doneAt": null,
-   "recurSpawned": false
-  },
-  {
-   "id": "mxu0oldeg5z8r6",
-   "title": "Complete Reading Pscycho Cybernatics",
-   "remarks": "Read Daily 2 Chapter",
-   "due": "2026-12-17",
-   "pri": 3,
-   "area": "hobby",
-   "status": "todo",
-   "projectId": "",
-   "order": 0,
-   "recur": {
-    "type": "1d"
-   },
-   "createdAt": "2026-12-19T06:09:19.922Z",
-   "doneAt": null,
-   "recurSpawned": false,
-   "updatedAt": 1797660559922
-  },
-  {
-   "id": "mxu0sd3yoijvqe",
-   "title": "Visit Electricity Board for Bill Reduction",
-   "remarks": "",
-   "due": "2026-12-21",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "mxu0ro6ayfu270",
-   "order": 1,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-19T06:12:15.837Z",
-   "updatedAt": 1797660735838,
-   "doneAt": null
-  },
-  {
-   "id": "mxua7yuh02fn19",
-   "title": "Send Sanction Letter and One Year Bank Statement over mail",
-   "remarks": "",
-   "due": "2026-12-19",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxua6kdn7e781s",
-   "order": 1,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-19T10:36:20.393Z",
-   "updatedAt": 1797678522714,
-   "doneAt": "2026-12-19T11:08:42.714Z"
-  },
-  {
-   "id": "mxuasawj41bbav",
-   "title": "Mail Anamika Madam from SBI for Sanction Letter Copy",
-   "remarks": "",
-   "due": "2026-12-19",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "done",
-   "projectId": "mxua6kdn7e781s",
-   "order": 2,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-19T10:52:09.139Z",
-   "updatedAt": 1797677893625,
-   "doneAt": "2026-12-19T10:58:13.625Z"
-  },
-  {
-   "id": "mxubuwyrshp9a3",
-   "title": "Get Documents from CA for IOB Loan",
-   "remarks": "",
-   "due": "2026-12-19",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "mxua6kdn7e781s",
-   "order": 3,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-19T11:22:10.659Z",
-   "updatedAt": 1797679330659,
-   "doneAt": null
-  },
-  {
-   "id": "mxucpvhp42ht43",
-   "title": "Submit Hard Copies of Documents to IOB Bank",
-   "remarks": "Provided by Jitin Sasture",
-   "due": "2026-12-19",
-   "dueTime": "",
-   "pri": 1,
-   "area": "job",
-   "status": "todo",
-   "projectId": "mxua6kdn7e781s",
-   "order": 4,
-   "recur": null,
-   "est": null,
-   "tags": [],
-   "pinned": false,
-   "createdAt": "2026-12-19T11:46:15.085Z",
-   "updatedAt": 1797680775085,
-   "doneAt": null
-  }
- ],
- "projects": [
-  {
-   "id": "mwnqvz0uvr8e",
-   "name": "Renew MPCB certificate",
-   "area": "job",
-   "due": "2026-12-03",
-   "pri": 1,
-   "remarks": "Certificate renewal is pending. A fixed deposit (FD) in the company’s name must be submitted to the Maharashtra Pollution Control Board.",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwsvpjqwm2wtzo",
-   "name": "Stock Audit",
-   "area": "job",
-   "due": "2026-11-23",
-   "pri": 1,
-   "remarks": "It should be submitted clearly to carry on CC of SBI",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwsvqiol1g7blp",
-   "name": "Formaline & Glycerine Order",
-   "area": "business",
-   "due": "2026-11-25",
-   "pri": 1,
-   "remarks": "",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mwsvrva4neg03u",
-   "name": "Search for Aluminium Scrap Vendors",
-   "area": "side",
-   "due": "2026-11-30",
-   "pri": 2,
-   "remarks": "This is Important to get out of debt quickely",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mx00vm1s4zf99e",
-   "name": "Shreetej Enterprises Account",
-   "area": "job",
-   "due": "2026-11-30",
-   "pri": 1,
-   "remarks": "",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mx2z1q8rycjcvt",
-   "name": "Union Bank Loan Transfer",
-   "area": "job",
-   "due": "2026-12-07",
-   "pri": 1,
-   "remarks": "We have to move our loan from SBI to Union Bank for that we have to arrange docuemnts for it give by Vikas Kamble",
-   "updatedAt": 1796795170435
-  },
-  {
-   "id": "mxedr0dzgoxi00",
-   "name": "EMI & SIP",
-   "area": "job",
-   "due": "",
-   "pri": 1,
-   "remarks": "Pay All EMI On Time",
-   "updatedAt": 1796715048887
-  },
-  {
-   "id": "mxpznyfdta2omz",
-   "name": "Kotak Loan",
-   "area": "job",
-   "due": "2026-12-17",
-   "pri": 1,
-   "remarks": "Provide All related Documents to Hire Sir",
-   "updatedAt": 1797416985865
-  },
-  {
-   "id": "mxu0ro6ayfu270",
-   "name": "Electricity Bill Discounting",
-   "area": "job",
-   "due": "2026-12-22",
-   "pri": 1,
-   "remarks": "This is to reduce the Electricity Bills of Navkar, Gurukrupa and Rudra Property",
-   "updatedAt": 1797660703523
-  },
-  {
-   "id": "mxua6kdn7e781s",
-   "name": "Indian Overseas Bank Loan",
-   "area": "job",
-   "due": "2026-12-22",
-   "pri": 1,
-   "remarks": "Loan File",
-   "updatedAt": 1797676514987
-  }
- ],
- "areaNotes": {},
- "subsV1": true
-};
+/* ═══════════════════════════════════════════════════════════
+   SAMPLE LIFE — the ready-made planner shown on a fresh install.
+   Every space is filled with a balanced, aspirational example:
+   habits, tasks, goals, events, week plan, journal, care, money,
+   notes, books, vision cards and a weekly reset. All dates are
+   relative to today so the sample always feels current.
+   ═══════════════════════════════════════════════════════════ */
+function buildSampleState() {
+  const s = emptyState('Friend');
+  const now = new Date(); const t = dateKey(now);
+  const d = n => shiftKey(t, n);
+  const year = now.getFullYear(); const ym = t.slice(0, 7);
+  s.settings = Object.assign(defaultSettings(), { theme: 'lull', currency: '₹', waterGoal: 8 });
+  s.weekKey = startOfWeekKey(now);
+
+  const mkLog = offsets => { const log = {}; offsets.forEach(o => { log[d(o)] = true; }); return log; };
+  const schedLog = (days, skip = []) => {
+    const log = {};
+    for (let o = -14; o <= 0; o++) {
+      const dt = parseKey(d(o));
+      if (!days.includes(idxOfDate(dt))) continue;
+      if (skip.includes(o)) continue;
+      log[d(o)] = true;
+    }
+    return log;
+  };
+
+  const readLog = mkLog([0, -1, -2, -3, -5, -6, -7, -8, -9, -11, -12]);
+  const moveLog = mkLog([-1, -2, -4, -5, -6, -7, -9, -10, -11]);
+  const waterLog = mkLog([-1, -2, -3, -4, -5, -6, -8, -9, -10, -12]);
+  const sleepLog = mkLog([0, -1, -2, -3, -4, -5, -7, -8, -9, -10, -12]);
+  const meditateDays = [0, 1, 2, 3, 4];
+  const meditateLog = schedLog(meditateDays, [-9]);
+  const skillDays = [0, 2, 4];
+  const skillLog = schedLog(skillDays, [-9]);
+  const callDays = [5, 6];
+  const callLog = schedLog(callDays, [-8]);
+
+  s.habits = [
+    { id: 'h_read', name: 'Read 20 pages', emoji: '📖', color: '#c25d3c', days: [0, 1, 2, 3, 4, 5, 6], log: readLog, createdAt: d(-20) },
+    { id: 'h_move', name: 'Move for 30 minutes', emoji: '🏃', color: '#557f64', days: [0, 1, 2, 3, 4, 5, 6], log: moveLog, createdAt: d(-20) },
+    { id: 'h_water', name: 'Drink 8 glasses of water', emoji: '💧', color: '#4f7d95', days: [0, 1, 2, 3, 4, 5, 6], log: waterLog, createdAt: d(-20) },
+    { id: 'h_meditate', name: 'Meditate for 10 minutes', emoji: '🧘', color: '#7a63b0', days: meditateDays, log: meditateLog, createdAt: d(-20) },
+    { id: 'h_sleep', name: 'Sleep by 11 pm', emoji: '🌙', color: '#3f4d8f', days: [0, 1, 2, 3, 4, 5, 6], log: sleepLog, createdAt: d(-20) },
+    { id: 'h_skill', name: 'Practice a skill for 15 minutes', emoji: '🎹', color: '#c8863e', days: skillDays, log: skillLog, createdAt: d(-20) },
+    { id: 'h_call', name: 'Call someone you love', emoji: '☎️', color: '#b35d74', days: callDays, log: callLog, createdAt: d(-20) }
+  ];
+
+  s.events = [
+    { id: 'e1', title: 'Deep work: the next chapter', date: t, start: '09:30', end: '11:00', category: 'focus', location: 'Desk, door closed', notes: 'Phone in the other room.' },
+    { id: 'e2', title: 'Lunch with a friend', date: t, start: '13:00', end: '14:00', category: 'social', location: 'Little Fig Café', notes: '' },
+    { id: 'e3', title: 'Call the plumber', date: t, start: '16:00', end: '16:30', category: 'personal', location: '', notes: 'Ask about the kitchen tap.' },
+    { id: 'e4', title: 'Dentist check-up', date: d(1), start: '10:00', end: '10:45', category: 'health', location: 'Bridge Street Dental', notes: 'Bring the insurance card.' },
+    { id: 'e5', title: 'Pottery class', date: d(1), start: '18:30', end: '20:00', category: 'personal', location: 'The Clay Room', notes: '' },
+    { id: 'e6', title: 'Farmers market', date: d(2), start: '08:30', end: '09:30', category: 'personal', location: 'Town square', notes: 'Peaches, sourdough, flowers.' },
+    { id: 'e7', title: 'Dinner with family', date: d(2), start: '19:00', end: '21:00', category: 'social', location: '', notes: '' },
+    { id: 'e8', title: 'Design review', date: d(-1), start: '15:00', end: '16:00', category: 'work', location: 'Meeting room 2', notes: '' },
+    { id: 'e9', title: 'Evening walk with a friend', date: d(-2), start: '18:00', end: '18:45', category: 'social', location: 'Riverside path', notes: '' },
+    { id: 'e10', title: 'Doctor appointment', date: d(-4), start: '09:00', end: '09:45', category: 'health', location: 'Park Clinic', notes: '' },
+    { id: 'e11', title: 'Birthday dinner', date: d(4), start: '19:00', end: '22:00', category: 'social', location: 'Casa Verde', notes: 'Bring the card and the gift.' },
+    { id: 'e12', title: 'Hike at Cedar Ridge', date: d(6), start: '09:30', end: '13:00', category: 'care', location: 'Cedar Ridge trailhead', notes: 'Pack water and a rain layer.' },
+    { id: 'e13', title: 'Coffee with an old friend', date: d(9), start: '14:00', end: '15:00', category: 'social', location: 'Marlowe Coffee', notes: '' },
+    { id: 'e14', title: 'Cinema night', date: d(12), start: '19:30', end: '21:45', category: 'personal', location: 'The Lumiere', notes: '' },
+    { id: 'e15', title: 'Car service', date: d(-7), start: '10:00', end: '12:00', category: 'personal', location: 'Hope Street Garage', notes: '' },
+    { id: 'e16', title: 'Team planning morning', date: d(8), start: '09:00', end: '11:00', category: 'work', location: '', notes: '' }
+  ];
+
+  s.tasks = [
+    /* Today */
+    { id: 't_plan_week', title: "Choose today's three priorities", notes: 'Keep it to three. Everything else can wait its turn.', due: t, dueTime: '08:15', priority: 'high', area: 'Personal', estimate: 10, pinned: true, project: 'Weekly Planning', done: false, completedAt: '' },
+    { id: 't_deep_work', title: 'Deep work: finish the project outline', notes: 'Phone in another room. One tab at a time.', due: t, dueTime: '09:30', priority: 'high', area: 'Job', estimate: 90, pinned: true, project: 'Career Growth', done: false, completedAt: '' },
+    { id: 't_move_30', title: 'Move for 30 minutes', notes: 'A brisk walk counts. So does dancing in the kitchen.', due: t, dueTime: '18:00', priority: 'medium', area: 'Health', estimate: 30, pinned: false, project: 'Health & Fitness', done: false, completedAt: '' },
+    { id: 't_inbox_zero', title: "Clear today's inbox", notes: 'Reply, file, or schedule. No perfect zero needed.', due: t, dueTime: '17:00', priority: 'low', area: 'Work', estimate: 20, pinned: false, project: 'Home & Life', done: false, completedAt: '' },
+    /* Upcoming */
+    { id: 't_slides', title: "Prepare slides for Monday's review", notes: 'Sub-task of: Quarterly review presentation · Keep it to five slides.', due: d(1), dueTime: '16:00', priority: 'medium', area: 'Job', estimate: 45, pinned: false, project: 'Career Growth', done: false, completedAt: '' },
+    { id: 't_read_chapter', title: 'Read one chapter of a book', notes: 'Twenty quiet minutes before bed.', due: d(1), priority: 'low', area: 'Hobby', estimate: 25, pinned: false, project: 'Learning', done: false, completedAt: '' },
+    { id: 't_savings', title: "Move this month's savings into the savings account", notes: 'Pay yourself first — even a small amount counts.', due: d(2), priority: 'high', area: 'Personal', estimate: 10, pinned: false, project: 'Money & Finance', done: false, completedAt: '' },
+    { id: 't_checkup', title: 'Book an annual health check-up', notes: 'Ask for the morning slot.', due: d(3), priority: 'medium', area: 'Health', estimate: 10, pinned: false, project: 'Health & Fitness', done: false, completedAt: '' },
+    { id: 't_call_friend', title: "Call a friend you haven't spoken to in a while", notes: 'No agenda — just to say hello.', due: d(4), priority: 'medium', area: 'Personal', estimate: 20, pinned: false, project: 'Relationships', done: false, completedAt: '' },
+    { id: 't_course', title: 'Finish one module of the online course', notes: 'Twenty minutes a day adds up. Repeats: Every week.', due: d(5), priority: 'medium', area: 'Study', estimate: 60, pinned: false, project: 'Learning', done: false, completedAt: '' },
+    { id: 't_budget', title: 'Review the monthly budget and subscriptions', notes: 'Cancel anything you have not used in 30 days.', due: d(6), priority: 'high', area: 'Personal', estimate: 30, pinned: false, project: 'Money & Finance', done: false, completedAt: '' },
+    { id: 't_daytrip', title: 'Plan a weekend day trip', notes: 'Pick somewhere within an hour and check the weather.', due: d(7), priority: 'low', area: 'Personal', estimate: 20, pinned: false, project: 'Travel', done: false, completedAt: '' },
+    { id: 't_backup', title: 'Back up laptop and phone photos', notes: 'Save one copy somewhere off the device.', due: d(9), priority: 'medium', area: 'Home', estimate: 25, pinned: false, project: 'Home & Life', done: false, completedAt: '' },
+    { id: 't_landing', title: 'Write the first draft of your side project', notes: 'An ugly first draft beats a perfect blank page.', due: d(10), priority: 'medium', area: 'Side Hustle', estimate: 60, pinned: false, project: 'Side Project', done: false, completedAt: '' },
+    /* Someday */
+    { id: 't_trip', title: 'Take a weekend trip somewhere new', notes: 'Near or far — somewhere you have never woken up before.', due: '', priority: 'medium', area: 'Personal', estimate: 30, pinned: true, project: 'Travel', done: false, completedAt: '' },
+    { id: 't_cook', title: 'Learn to cook three signature dishes', notes: 'Something impressive, something quick, something comforting.', due: '', priority: 'low', area: 'Hobby', estimate: 45, pinned: false, project: 'Home & Life', done: false, completedAt: '' },
+    { id: 't_portfolio', title: 'Create a simple personal website', notes: 'A home for your work, hobbies and contact details.', due: '', priority: 'low', area: 'Side Hustle', estimate: 90, pinned: false, project: 'Side Project', done: false, completedAt: '' },
+    { id: 't_volunteer', title: 'Volunteer for a cause you care about', notes: 'One afternoon a month is enough to start.', due: '', priority: 'low', area: 'Personal', estimate: 60, pinned: false, project: 'Relationships', done: false, completedAt: '' },
+    { id: 't_meditate', title: 'Try a 10-minute guided meditation', notes: 'Sit comfortably. Breathe in for four, out for six.', due: '', priority: 'low', area: 'Care', estimate: 10, pinned: false, project: 'Mindfulness', done: false, completedAt: '' },
+    /* Done */
+    { id: 't_done_1', title: 'Set three goals for the month', notes: 'Mind, body, craft.', due: d(-1), priority: 'high', area: 'Personal', estimate: 15, pinned: false, project: 'Weekly Planning', done: true, completedAt: d(-1) },
+    { id: 't_done_2', title: 'Finish a 20-minute workout', notes: '', due: d(-1), priority: 'medium', area: 'Health', estimate: 20, pinned: false, project: 'Health & Fitness', done: true, completedAt: d(-1) },
+    { id: 't_done_3', title: 'Read 20 pages', notes: '', due: d(-1), priority: 'low', area: 'Hobby', estimate: 20, pinned: false, project: 'Learning', done: true, completedAt: d(-1) },
+    { id: 't_done_4', title: "Plan the week's meals", notes: 'Three simple dinners and one slow-cooker favourite.', due: d(-2), priority: 'low', area: 'Home', estimate: 25, pinned: false, project: 'Home & Life', done: true, completedAt: d(-2) },
+    { id: 't_done_5', title: 'Send the invoice for the freelance project', notes: 'Follow up if it is unpaid after a week.', due: d(-2), priority: 'high', area: 'Business', estimate: 15, pinned: false, project: 'Side Project', done: true, completedAt: d(-2) },
+    { id: 't_done_6', title: 'Book a weekend walk with friends', notes: '', due: d(-3), priority: 'low', area: 'Personal', estimate: 10, pinned: false, project: 'Relationships', done: true, completedAt: d(-3) },
+    { id: 't_done_7', title: "Review last month's spending", notes: '', due: d(-4), priority: 'medium', area: 'Personal', estimate: 30, pinned: false, project: 'Money & Finance', done: true, completedAt: d(-4) },
+    { id: 't_done_8', title: 'Pay the electricity bill', notes: '', due: d(-5), priority: 'high', area: 'Errands', estimate: 10, pinned: false, project: 'Money & Finance', done: true, completedAt: d(-5) },
+    { id: 't_done_9', title: 'Finish reading Braiding Sweetgrass', notes: '', due: d(-6), priority: 'low', area: 'Hobby', estimate: 30, pinned: false, project: 'Learning', done: true, completedAt: d(-6) },
+    { id: 't_done_10', title: 'Update your résumé with recent wins', notes: 'Numbers, names and outcomes.', due: d(-7), priority: 'medium', area: 'Job', estimate: 40, pinned: false, project: 'Career Growth', done: true, completedAt: d(-7) },
+    { id: 't_done_11', title: 'Deep-clean the kitchen', notes: '', due: d(-8), priority: 'low', area: 'Home', estimate: 45, pinned: false, project: 'Home & Life', done: true, completedAt: d(-8) },
+    { id: 't_done_12', title: 'Try a new recipe', notes: '', due: d(-10), priority: 'low', area: 'Hobby', estimate: 40, pinned: false, project: 'Home & Life', done: true, completedAt: d(-10) },
+    { id: 't_done_13', title: 'Cancel unused subscriptions', notes: '', due: d(-11), priority: 'medium', area: 'Personal', estimate: 15, pinned: false, project: 'Money & Finance', done: true, completedAt: d(-11) },
+    { id: 't_done_14', title: 'Call an old friend', notes: '', due: d(-12), priority: 'low', area: 'Personal', estimate: 20, pinned: false, project: 'Relationships', done: true, completedAt: d(-12) },
+    { id: 't_done_15', title: 'Take a 30-minute walk', notes: '', due: d(-13), priority: 'low', area: 'Health', estimate: 30, pinned: false, project: 'Health & Fitness', done: true, completedAt: d(-13) },
+    { id: 't_done_16', title: 'Organise the photo library', notes: '', due: d(-14), priority: 'low', area: 'Home', estimate: 30, pinned: false, project: 'Home & Life', done: true, completedAt: d(-14) },
+    { id: 't_done_17', title: 'Write a journal entry', notes: 'Three lines is plenty.', due: d(-15), priority: 'low', area: 'Personal', estimate: 10, pinned: false, project: 'Mindfulness', done: true, completedAt: d(-15) },
+    { id: 't_done_18', title: 'Declutter one drawer', notes: '', due: d(-16), priority: 'low', area: 'Home', estimate: 15, pinned: false, project: 'Home & Life', done: true, completedAt: d(-16) }
+  ];
+
+  s.weekItems = [
+    { id: 'w1', title: 'Deep work: the next chapter', hours: 2.5, color: 'focus', day: 0 },
+    { id: 'w2', title: 'Pottery class', hours: 2, color: 'personal', day: 3 },
+    { id: 'w3', title: 'Market run & meal prep', hours: 1.5, color: 'home', day: 5 },
+    { id: 'w4', title: 'Dinner with an old friend', hours: 2, color: 'social', day: null },
+    { id: 'w5', title: 'The side project', hours: 3, color: 'focus', day: null },
+    { id: 'w6', title: 'Doing absolutely nothing', hours: 2, color: 'rest', day: null },
+    { id: 'w7', title: 'A long walk somewhere green', hours: 1.5, color: 'care', day: null }
+  ];
+  s.weekCaps = [4, 4, 4, 4, 4, 2, 1];
+
+  s.goals = [
+    { id: 'g1', title: 'Read 30 books', why: 'A quieter mind and a wider world.', color: '#c25d3c', target: 30, current: 11, unit: 'books', deadline: year + '-12-31' },
+    { id: 'g2', title: 'Move for 120 hours', why: 'A strong back and a clearer head.', color: '#557f64', target: 120, current: 46, unit: 'hours', deadline: year + '-12-31' },
+    { id: 'g3', title: 'Write 365 tiny journal lines', why: 'So the year doesn’t blur into one long day.', color: '#7a63b0', target: 365, current: 52, unit: 'lines', deadline: year + '-12-31' },
+    { id: 'g4', title: 'Visit 8 new places', why: 'A little wonder, close to home.', color: '#c8863e', target: 8, current: 3, unit: 'places', deadline: year + '-12-31' },
+    { id: 'g5', title: 'Save 6 months of expenses', why: 'Freedom to choose, even when life surprises you.', color: '#4f7d95', target: 6, current: 2, unit: 'months', deadline: year + '-12-31' },
+    { id: 'g6', title: 'Share 24 unhurried meals with people I love', why: 'The best memories usually happen around a table.', color: '#b35d74', target: 24, current: 9, unit: 'meals', deadline: year + '-12-31' }
+  ];
+
+  const j = {};
+  const jSeed = [
+    [-1, 4, 'A slow morning, then everything clicked into place.', ['Coffee on the balcony', 'Finished the draft', 'A friend’s silly voice note']],
+    [-2, 3, 'Ordinary Wednesday. Not every day needs a headline.', ['Soup for lunch', 'A tidy desk', 'The long way home']],
+    [-3, 5, 'The kind of day I want to fold up and keep in my pocket.', ['Sun on the kitchen table', 'A good phone call', 'Fifteen minutes of piano']],
+    [-5, 2, 'Tired and a bit tangled. Writing it down helps.', ['A warm shower', 'Left work on time', 'Toast']],
+    [-6, 4, 'Said yes to a walk instead of one more email.', ['The river path', 'Fresh bread', 'An early night']],
+    [-7, 3, 'Slow Sunday. Reset, sort of.', ['Clean sheets', 'A film with tea', 'Ten quiet minutes']],
+    [-8, 4, 'A small win at work and a very large slice of cake.', ['The win', 'Cake', 'Laughing at lunch']],
+    [-10, 3, 'Rainy and uneventful, in a comforting way.', ['The sound of rain', 'New library book', 'A hot bath']]
+  ];
+  jSeed.forEach(a => { j[d(a[0])] = { mood: a[1], line: a[2], good: a[3] }; });
+  s.journal = j;
+
+  [-6, -5, -4, -3, -2, -1].forEach((o, i) => { s.care.water[d(o)] = [6, 8, 5, 7, 8, 6][i]; });
+  s.care.water[t] = 3;
+  [-6, -5, -4, -3, -2, -1].forEach((o, i) => { s.care.sleep[d(o)] = [7.2, 6.8, 8.1, 7.5, 6.5, 7.8][i]; });
+  s.care.sleep[t] = 7.4;
+  [-5, -3, -2, -1].forEach((o, i) => { s.care.breathe[d(o)] = [5, 4, 6, 3][i]; });
+  s.care.breathe[t] = 4;
+
+  const tx = [
+    [-1, 'Sunday market flowers', 450, 'home'], [-1, 'Filter coffee & pastry', 380, 'food'], [-2, 'Electricity bill', 2450, 'bills'], [-3, 'Bookshop browse', 899, 'shopping'],
+    [-4, 'Train ticket home', 650, 'transport'], [-5, 'Dinner out', 1850, 'food'], [-6, 'Pharmacy', 540, 'health'], [-7, 'Groceries', 3240, 'food'],
+    [-8, 'Cinema night', 760, 'fun'], [-9, 'Groceries', 2180, 'food'], [-10, 'Houseplant & pot', 850, 'home'], [-11, 'Rent', 18000, 'bills'],
+    [-12, 'Coffee with a friend', 320, 'food'], [-13, 'Gym class', 800, 'health'], [-14, 'Metro card top-up', 500, 'transport']
+  ];
+  s.transactions = tx.filter(a => ymOf(d(a[0])) === ym).map((a, i) => ({ id: 'tx' + i, desc: a[1], amount: a[2], category: a[3], date: d(a[0]) }));
+  s.budgets[ym] = 45000;
+
+  s.notes = [
+    { id: 'n1', text: 'Gift idea for a friend: the ceramics workshop voucher, or that linen throw they kept touching in the market.', color: 'butter', pinned: true, updated: d(-1), created: d(-3) },
+    { id: 'n2', text: 'Books to look for:\n• Piranesi\n• A Psalm for the Wild-Built\n• Braiding Sweetgrass (again)', color: 'mint', pinned: false, updated: d(-2), created: d(-2) },
+    { id: 'n3', text: 'The little café on Willow Street does a cardamom bun on Saturdays. Go before 10am.', color: 'blush', pinned: false, updated: d(-4), created: d(-4) },
+    { id: 'n4', text: '“Almost everything will work again if you unplug it for a few minutes, including you.”\n— Anne Lamott', color: 'lilac', pinned: false, updated: d(-6), created: d(-6) }
+  ];
+
+  s.books = [
+    { id: 'b1', title: 'The Design of Everyday Things', author: 'Don Norman', pages: 368, current: 124, status: 'reading', color: '#355647', finishedAt: '', startedAt: 10 },
+    { id: 'b2', title: 'Piranesi', author: 'Susanna Clarke', pages: 272, current: 0, status: 'want', color: '#3f5c86', finishedAt: '' },
+    { id: 'b3', title: 'A Psalm for the Wild-Built', author: 'Becky Chambers', pages: 160, current: 0, status: 'want', color: '#b38b3f', finishedAt: '' },
+    { id: 'b4', title: 'Braiding Sweetgrass', author: 'Robin Wall Kimmerer', pages: 408, current: 408, status: 'finished', color: '#587a63', finishedAt: d(-24) },
+    { id: 'b5', title: 'The Midnight Library', author: 'Matt Haig', pages: 304, current: 304, status: 'finished', color: '#3f5c86', finishedAt: d(-52) },
+    { id: 'b6', title: 'Small Things Like These', author: 'Claire Keegan', pages: 128, current: 128, status: 'finished', color: '#b85c48', finishedAt: d(-70) },
+    { id: 'b7', title: 'Tomorrow, and Tomorrow, and Tomorrow', author: 'Gabrielle Zevin', pages: 416, current: 416, status: 'finished', color: '#8a5a75', finishedAt: d(-96) },
+    { id: 'b8', title: 'Four Thousand Weeks', author: 'Oliver Burkeman', pages: 288, current: 288, status: 'finished', color: '#586b45', finishedAt: d(-120) }
+  ];
+
+  s.visions = [
+    { id: 'v1', title: 'Slow mornings with nowhere to be', next: 'Wake twenty minutes earlier and leave my phone in the kitchen.', art: 0, image: '', pinned: true, done: false },
+    { id: 'v2', title: 'A long trail somewhere high', next: 'Book one weekend in the hills before the end of the month.', art: 1, image: '', pinned: false, done: false },
+    { id: 'v3', title: 'A home that feels like an exhale', next: 'Clear one surface and bring home a new plant.', art: 2, image: '', pinned: false, done: true },
+    { id: 'v4', title: 'Work that feels like play', next: 'Protect Friday mornings for the studio project.', art: 3, image: '', pinned: false, done: false },
+    { id: 'v5', title: 'City lights and a late train home', next: 'Say yes to the next evening out — no overthinking.', art: 4, image: '', pinned: false, done: false }
+  ];
+
+  s.resets = [{
+    id: 'r1', date: d(-7), word: 'Unhurried',
+    wentWell: 'Finished the first draft without spiralling over it. Walked almost every day, even the grey ones. Said no to one thing that would have filled the whole weekend.',
+    letGo: 'The inbox will never be at zero. The photo albums can wait until winter.',
+    priorities: ['Send the proposal', 'Book the dentist', 'One long walk outside'], createdAt: Date.now() - 604800000
+  }];
+
+  s.daily.intentions[t] = 'Move slowly. Finish one thing.';
+  return s;
+}
 
 
 'use strict';
@@ -4199,207 +3094,10 @@ function persist() {
 }
 
 const TASK_AREAS = ['Personal', 'Job', 'Business', 'Side Hustle', 'Study', 'Hobby', 'Work', 'Home', 'Errands', 'Health', 'Care', 'Inbox', 'Reset'];
-const LEGACY_AREA = { hobby: 'Hobby', study: 'Study', job: 'Job', side: 'Side Hustle', business: 'Business', personal: 'Personal' };
-const LEGACY_PRI = { 1: 'high', 2: 'medium', 3: 'low' };
-const LEGACY_RECUR = { '1d': 'Every day', '1w': 'Every week', '2w': 'Every 2 weeks', '1m': 'Every month', '3m': 'Every 3 months', '1y': 'Every year' };
-
-/* Convert tasks exported / synced by the old “Tasks” app into Hourplanner tasks. */
-function convertLegacyTasks(data) {
-  const tasks = Array.isArray(data && data.tasks) ? data.tasks : [];
-  const projects = Array.isArray(data && data.projects) ? data.projects : [];
-  const pmap = new Map(projects.filter(Boolean).map(p => [p.id, p]));
-  const tmap = new Map(tasks.filter(Boolean).map(t => [t.id, t]));
-  const cleanDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
-  const out = tasks.filter(Boolean).map((t, i) => {
-    const done = t.status === 'done';
-    const proj = t.projectId ? pmap.get(t.projectId) : null;
-    const parent = t.parentId ? tmap.get(t.parentId) : null;
-    let notes = String(t.remarks || '').trim();
-    if (parent) notes = (notes ? notes + ' · ' : '') + 'Sub-task of: ' + String(parent.title || '').trim();
-    const rr = t.recur && t.recur.type ? (LEGACY_RECUR[t.recur.type] || String(t.recur.type)) : '';
-    if (rr) notes = (notes ? notes + ' · ' : '') + 'Repeats: ' + rr;
-    const doneRaw = t.doneAt ? String(t.doneAt) : '';
-    const completedAt = done ? (cleanDate(doneRaw) || doneRaw.slice(0, 10) || todayKey()) : '';
-    const estMin = Number(t.est) > 0 ? Number(t.est) : 0;
-    return {
-      id: 'ak_' + String(t.id || ('task' + i)),
-      legacyId: String(t.id || ''),
-      title: String(t.title || 'Untitled task'),
-      notes: notes,
-      due: cleanDate(t.due),
-      dueTime: /^([01]\d|2[0-3]):[0-5]\d$/.test(String(t.dueTime || '').trim()) ? String(t.dueTime).trim() : '',
-      priority: LEGACY_PRI[Number(t.pri)] || 'medium',
-      area: LEGACY_AREA[t.area] || cap(String(t.area || 'Personal')),
-      estimate: estMin > 0 ? estMin : (rr ? 15 : 30),
-      pinned: false,
-      done: done,
-      completedAt: completedAt,
-      project: proj ? String(proj.name || '') : '',
-      source: 'tasks'
-    };
-  });
-  // Projects that have no tasks of their own still deserve to come across — keep them as top-level tasks.
-  const usedProjects = new Set(tasks.filter(Boolean).map(t => t.projectId).filter(Boolean));
-  projects.filter(Boolean).forEach(p => {
-    if (!p.id || usedProjects.has(p.id)) return;
-    out.push({
-      id: 'akp_' + String(p.id), legacyId: String(p.id), legacyKind: 'project',
-      title: String(p.name || 'Untitled project'), notes: String(p.remarks || '').trim(),
-      due: cleanDate(p.due), dueTime: '', priority: LEGACY_PRI[Number(p.pri)] || 'medium',
-      area: LEGACY_AREA[p.area] || cap(String(p.area || 'Personal')),
-      estimate: 30, pinned: false, done: false, completedAt: '', project: '', source: 'tasks'
-    });
-  });
-  return out;
-}
-/* Replace seeded / previously migrated legacy tasks with a fresh set from old-app data. */
-function replaceLegacyTasks(legacyData) {
-  const converted = convertLegacyTasks(legacyData);
-  if (!converted.length) return 0;
-  state.tasks = state.tasks.filter(t => t.source !== 'tasks' && !t.legacyId).concat(converted);
-  return converted.length;
-}
-
 state = loadState();
 
 function seedState() {
-  const s = emptyState('Friend');
-  const now = new Date(); const t = dateKey(now);
-  const d = n => shiftKey(t, n);
-  const year = now.getFullYear(); const ym = t.slice(0, 7);
-  s.settings = Object.assign(defaultSettings(), { theme: 'lull', currency: '₹', waterGoal: 8 });
-  s.weekKey = startOfWeekKey(now);
-
-  const mkLog = (offsets, createdOff) => { const log = {}; offsets.forEach(o => { log[d(o)] = true; }); return log; };
-  const schedLog = (days, skip = []) => {
-    const log = {};
-    for (let o = -14; o <= 0; o++) {
-      const dt = parseKey(d(o));
-      if (!days.includes(idxOfDate(dt))) continue;
-      if (skip.includes(o)) continue;
-      log[d(o)] = true;
-    }
-    return log;
-  };
-  const readLog = mkLog([0, -1, -2, -3, -5, -6, -7, -8, -9, -11, -12]);
-  const moveLog = mkLog([0, -1, -2, -4, -5, -6, -7, -9, -10, -11]);
-  const phoneLog = mkLog([-1, -2, -3, -5, -6, -7, -8, -10, -11, -12]);
-  const tidyLog = schedLog([0, 1, 2, 3, 4, 5, 6], [-4, -10]);
-  const pianoDays = [0, 2, 4];
-  const pianoLog = schedLog(pianoDays, [-9]);
-  s.habits = [
-    { id: 'h_read', name: 'Read 20 pages', emoji: '📖', color: '#c25d3c', days: [0, 1, 2, 3, 4, 5, 6], log: readLog, createdAt: d(-20) },
-    { id: 'h_move', name: 'Move for 30 minutes', emoji: '🌿', color: '#557f64', days: [0, 1, 2, 3, 4, 5, 6], log: moveLog, createdAt: d(-20) },
-    { id: 'h_phone', name: 'Phone away by 10pm', emoji: '🌙', color: '#7a63b0', days: [0, 1, 2, 3, 4, 5, 6], log: phoneLog, createdAt: d(-20) },
-    { id: 'h_tidy', name: 'Ten-minute tidy', emoji: '🧺', color: '#c8863e', days: [0, 1, 2, 3, 4, 5, 6], log: tidyLog, createdAt: d(-20) },
-    { id: 'h_piano', name: 'Piano practice', emoji: '🎹', color: '#4f7d95', days: pianoDays, log: pianoLog, createdAt: d(-20) }
-  ];
-
-  s.events = [
-    { id: 'e1', title: 'Deep work: the next chapter', date: t, start: '09:30', end: '11:00', category: 'focus', location: 'Desk, door closed', notes: 'Phone in the other room.' },
-    { id: 'e2', title: 'Lunch with Priya', date: t, start: '13:00', end: '14:00', category: 'social', location: 'Little Fig Café', notes: '' },
-    { id: 'e3', title: 'Call the plumber', date: t, start: '16:00', end: '16:30', category: 'personal', location: '', notes: 'Ask about the kitchen tap.' },
-    { id: 'e4', title: 'Dentist check-up', date: d(1), start: '10:00', end: '10:45', category: 'health', location: 'Bridge Street Dental', notes: 'Bring the insurance card.' },
-    { id: 'e5', title: 'Pottery class', date: d(1), start: '18:30', end: '20:00', category: 'personal', location: 'The Clay Room', notes: '' },
-    { id: 'e6', title: 'Farmers market', date: d(2), start: '08:30', end: '09:30', category: 'personal', location: 'Town square', notes: 'Peaches, sourdough, flowers.' },
-    { id: 'e7', title: 'Dinner at Mum’s', date: d(2), start: '19:00', end: '21:00', category: 'social', location: '', notes: '' },
-    { id: 'e8', title: 'Design review', date: d(-1), start: '15:00', end: '16:00', category: 'work', location: 'Meeting room 2', notes: '' },
-    { id: 'e9', title: 'Evening walk with Sam', date: d(-2), start: '18:00', end: '18:45', category: 'social', location: 'Riverside path', notes: '' },
-    { id: 'e10', title: 'Doctor appointment', date: d(-4), start: '09:00', end: '09:45', category: 'health', location: 'Park Clinic', notes: '' },
-    { id: 'e11', title: 'Maya’s birthday dinner', date: d(4), start: '19:00', end: '22:00', category: 'social', location: 'Casa Verde', notes: 'Bring the card and the gift.' },
-    { id: 'e12', title: 'Hike at Cedar Ridge', date: d(6), start: '09:30', end: '13:00', category: 'care', location: 'Cedar Ridge trailhead', notes: 'Pack water and a rain layer.' },
-    { id: 'e13', title: 'Coffee with Jonah', date: d(9), start: '14:00', end: '15:00', category: 'social', location: 'Marlowe Coffee', notes: '' },
-    { id: 'e14', title: 'Cinema night', date: d(12), start: '19:30', end: '21:45', category: 'personal', location: 'The Lumiere', notes: '' },
-    { id: 'e15', title: 'Car service', date: d(-7), start: '10:00', end: '12:00', category: 'personal', location: 'Hope Street Garage', notes: '' },
-    { id: 'e16', title: 'Team planning morning', date: d(8), start: '09:00', end: '11:00', category: 'work', location: '', notes: '' }
-  ];
-
-  // Tasks migrated from the user's existing “Tasks” app (24 tasks, incl. sub-tasks)
-  s.tasks = convertLegacyTasks(LEGACY_SEED);
-
-  s.weekItems = [
-    { id: 'w1', title: 'Deep work: the next chapter', hours: 2.5, color: 'focus', day: 0 },
-    { id: 'w2', title: 'Pottery class', hours: 2, color: 'personal', day: 3 },
-    { id: 'w3', title: 'Market run & meal prep', hours: 1.5, color: 'home', day: 5 },
-    { id: 'w4', title: 'Dinner with an old friend', hours: 2, color: 'social', day: null },
-    { id: 'w5', title: 'The side project', hours: 3, color: 'focus', day: null },
-    { id: 'w6', title: 'Doing absolutely nothing', hours: 2, color: 'rest', day: null },
-    { id: 'w7', title: 'A long walk somewhere green', hours: 1.5, color: 'care', day: null }
-  ];
-  s.weekCaps = [4, 4, 4, 4, 4, 2, 1];
-
-  s.goals = [
-    { id: 'g1', title: 'Read 30 books', why: 'A quieter mind and a wider world.', color: '#c25d3c', target: 30, current: 11, unit: 'books', deadline: year + '-12-31' },
-    { id: 'g2', title: 'Move for 120 hours', why: 'A strong back and a clearer head.', color: '#557f64', target: 120, current: 46, unit: 'hours', deadline: year + '-12-31' },
-    { id: 'g3', title: 'Write 365 tiny journal lines', why: 'So the year doesn’t blur into one long day.', color: '#7a63b0', target: 365, current: 52, unit: 'lines', deadline: year + '-12-31' },
-    { id: 'g4', title: 'Visit 8 new places', why: 'A little wonder, close to home.', color: '#c8863e', target: 8, current: 3, unit: 'places', deadline: year + '-12-31' }
-  ];
-
-  const j = {};
-  const jSeed = [
-    [-1, 4, 'A slow morning, then everything clicked into place.', ['Coffee on the balcony', 'Finished the draft', 'Sam’s silly voice note']],
-    [-2, 3, 'Ordinary Wednesday. Not every day needs a headline.', ['Soup for lunch', 'A tidy desk', 'The long way home']],
-    [-3, 5, 'The kind of day I want to fold up and keep in my pocket.', ['Sun on the kitchen table', 'A good phone call', 'Piano for twenty minutes']],
-    [-5, 2, 'Tired and a bit tangled. Writing it down helps.', ['A warm shower', 'Left work on time', 'Toast']],
-    [-6, 4, 'Said yes to a walk instead of one more email.', ['The river path', 'Fresh bread', 'An early night']],
-    [-7, 3, 'Slow Sunday. Reset, sort of.', ['Clean sheets', 'A film with tea', 'Ten quiet minutes']],
-    [-8, 4, 'A small win at work and a very large slice of cake.', ['The win', 'Cake', 'Laughing at lunch']],
-    [-10, 3, 'Rainy and uneventful, in a comforting way.', ['The sound of rain', 'New library book', 'A hot bath']]
-  ];
-  jSeed.forEach(a => { j[d(a[0])] = { mood: a[1], line: a[2], good: a[3] }; });
-  s.journal = j;
-
-  [-6, -5, -4, -3, -2, -1].forEach((o, i) => { s.care.water[d(o)] = [6, 8, 5, 7, 8, 6][i]; });
-  s.care.water[t] = 3;
-  [-6, -5, -4, -3, -2, -1].forEach((o, i) => { s.care.sleep[d(o)] = [7.2, 6.8, 8.1, 7.5, 6.5, 7.8][i]; });
-  s.care.sleep[t] = 7.4;
-  [-5, -3, -2, -1].forEach((o, i) => { s.care.breathe[d(o)] = [5, 4, 6, 3][i]; });
-  s.care.breathe[t] = 4;
-
-  const tx = [
-    [-1, 'Sunday market flowers', 450, 'home'], [-1, 'Filter coffee & pastry', 380, 'food'], [-2, 'Electricity bill', 2450, 'bills'], [-3, 'Bookshop browse', 899, 'shopping'],
-    [-4, 'Train ticket home', 650, 'transport'], [-5, 'Dinner out', 1850, 'food'], [-6, 'Pharmacy', 540, 'health'], [-7, 'Groceries', 3240, 'food'],
-    [-8, 'Cinema with Sam', 760, 'fun'], [-9, 'Groceries', 2180, 'food'], [-10, 'Houseplant & pot', 850, 'home'], [-11, 'Rent', 18000, 'bills'],
-    [-12, 'Coffee with Jonah', 320, 'food'], [-13, 'Gym class', 800, 'health'], [-14, 'Metro card top-up', 500, 'transport']
-  ];
-  s.transactions = tx.filter(a => ymOf(d(a[0])) === ym).map((a, i) => ({ id: 'tx' + i, desc: a[1], amount: a[2], category: a[3], date: d(a[0]) }));
-  s.budgets[ym] = 45000;
-
-  s.notes = [
-    { id: 'n1', text: 'Gift idea for Maya: the ceramics workshop voucher, or that linen throw she kept touching in the market.', color: 'butter', pinned: true, updated: d(-1), created: d(-3) },
-    { id: 'n2', text: 'Books to look for:\n• Piranesi\n• A Psalm for the Wild-Built\n• Braiding Sweetgrass (again)', color: 'mint', pinned: false, updated: d(-2), created: d(-2) },
-    { id: 'n3', text: 'The little café on Willow Street does a cardamom bun on Saturdays. Go before 10am.', color: 'blush', pinned: false, updated: d(-4), created: d(-4) },
-    { id: 'n4', text: '“Almost everything will work again if you unplug it for a few minutes, including you.”\n— Anne Lamott', color: 'lilac', pinned: false, updated: d(-6), created: d(-6) }
-  ];
-
-  s.books = [
-    { id: 'b1', title: 'The Design of Everyday Things', author: 'Don Norman', pages: 368, current: 124, status: 'reading', color: '#355647', finishedAt: '', startedAt: 10 },
-    { id: 'b2', title: 'Piranesi', author: 'Susanna Clarke', pages: 272, current: 0, status: 'want', color: '#3f5c86', finishedAt: '' },
-    { id: 'b3', title: 'A Psalm for the Wild-Built', author: 'Becky Chambers', pages: 160, current: 0, status: 'want', color: '#b38b3f', finishedAt: '' },
-    { id: 'b4', title: 'Braiding Sweetgrass', author: 'Robin Wall Kimmerer', pages: 408, current: 408, status: 'finished', color: '#587a63', finishedAt: d(-24) },
-    { id: 'b5', title: 'The Midnight Library', author: 'Matt Haig', pages: 304, current: 304, status: 'finished', color: '#3f5c86', finishedAt: d(-52) },
-    { id: 'b6', title: 'Small Things Like These', author: 'Claire Keegan', pages: 128, current: 128, status: 'finished', color: '#b85c48', finishedAt: d(-70) },
-    { id: 'b7', title: 'Tomorrow, and Tomorrow, and Tomorrow', author: 'Gabrielle Zevin', pages: 416, current: 416, status: 'finished', color: '#8a5a75', finishedAt: d(-96) },
-    { id: 'b8', title: 'Four Thousand Weeks', author: 'Oliver Burkeman', pages: 288, current: 288, status: 'finished', color: '#586b45', finishedAt: d(-120) }
-  ];
-
-  s.visions = [
-    { id: 'v1', title: 'Slow mornings with nowhere to be', next: 'Wake twenty minutes earlier and leave my phone in the kitchen.', art: 0, image: '', pinned: true, done: false },
-    { id: 'v2', title: 'A long trail somewhere high', next: 'Book one weekend in the hills before the end of the month.', art: 1, image: '', pinned: false, done: false },
-    { id: 'v3', title: 'A home that feels like an exhale', next: 'Clear one surface and bring home a new plant.', art: 2, image: '', pinned: false, done: true },
-    { id: 'v4', title: 'Work that feels like play', next: 'Protect Friday mornings for the studio project.', art: 3, image: '', pinned: false, done: false },
-    { id: 'v5', title: 'City lights and a late train home', next: 'Say yes to the next evening out — no overthinking.', art: 4, image: '', pinned: false, done: false }
-  ];
-
-  s.resets = [{
-    id: 'r1', date: d(-7), word: 'Unhurried',
-    wentWell: 'Finished the first draft without spiralling over it. Walked almost every day, even the grey ones. Said no to one thing that would have filled the whole weekend.',
-    letGo: 'The inbox will never be at zero. The photo albums can wait until winter.',
-    priorities: ['Send the proposal', 'Book the dentist', 'One long walk outside'], createdAt: Date.now() - 604800000
-  }];
-
-  s.daily.intentions[t] = 'Move slowly. Finish one thing.';
-  return s;
+  return buildSampleState();
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -6691,29 +5389,20 @@ function importData(input) {
     if (signedIn() && !confirm('Importing this file while signed in with Google will replace both this device and your Google Drive copy. Continue?')) { input.value = ''; return; }
     try {
       const parsed = JSON.parse(String(reader.result || ''));
-      // Backup / data export from the old “Tasks” app: { tasks: [...], projects: [...] }
-      if (parsed && !parsed.data && !parsed.settings && Array.isArray(parsed.tasks)) {
-        const n = replaceLegacyTasks(parsed);
-        if (!n) throw new Error('no tasks');
-        ui.taskFilter = 'all'; go('tasks');
-        checkTrophies(true); persist(); markDirty(); updateChrome(); renderView();
-        toast('Imported ' + n + ' tasks from Tasks.', '📥');
-        input.value = ''; return;
-      }
       const data = parsed && parsed.data ? parsed.data : parsed;
       if (!data || typeof data !== 'object' || !Array.isArray(data.tasks) || !data.settings) throw new Error('bad');
       state = ensureShape(data); resetUiVolatile(); ensureWeek(); applyTheme(); checkTrophies(false);
       state.sync = { dirty: true, lastSyncedAt: 0, lastDirtyAt: Date.now() };
       persist(); scheduleAutoSync(); ui.view = 'today'; go('today'); toast('Backup imported — welcome back.', '📦');
-    } catch (e) { toast('That file doesn’t look like an Life Planner or Tasks backup.', '⚠️'); }
+    } catch (e) { toast('That file doesn’t look like a Life Planner backup.', '⚠️'); }
     input.value = '';
   };
   reader.readAsText(file);
 }
 function resetDemo() {
-  if (!confirm('Reload the sample planner? Everything currently on this device will be replaced by a fresh sample planner (moved tasks, sample week, and ₹ amounts).' + (signedIn() ? '\n\nYou are signed in with Google, so your Drive copy will be replaced too.' : ''))) return;
-  const name = state.profile.name; state = seedState(); if (name && name !== 'Friend') state.profile.name = name;
-  resetUiVolatile(); applyTheme(); checkTrophies(false); persist(); ui.view = 'today'; go('today'); markDirty(); persist(); toast('Moved tasks restored — sample planner reloaded.', '🌿');
+  if (!confirm('Reload the sample planner? Everything currently on this device will be replaced by a fresh sample planner (tasks, habits, goals, sample week and sample amounts).' + (signedIn() ? '\n\nYou are signed in with Google, so your Drive copy will be replaced too.' : ''))) return;
+  const name = state.profile.name; state = seedState(); if (name) state.profile.name = name;
+  resetUiVolatile(); applyTheme(); checkTrophies(false); persist(); ui.view = 'today'; go('today'); markDirty(); persist(); toast('Sample planner loaded — a fresh start.', '🌿');
 }
 function startFresh() {
   if (!confirm('Start with a clean slate? This erases every habit, task, note, journal page and setting on this device.' + (signedIn() ? '\n\nYou are signed in with Google, so your Drive copy will be replaced with this empty planner too.' : ''))) return;
@@ -7026,21 +5715,16 @@ function init() {
    GOOGLE SIGN-IN + GOOGLE DRIVE SYNC — Life Planner
    • Google Identity Services token client (Drive app-data scope)
    • Planner state is stored privately in Drive as life-planner.json
-   • On first connection, if that file does not exist yet, an earlier
-     Hourplanner Drive backup (hourplanner.json) is carried over, or
-     tasks from the old Tasks Drive file are migrated.
    ═══════════════════════════════════════════════════════════ */
-const GOOGLE_CLIENT_ID = (typeof window !== 'undefined' && (window.LIFE_PLANNER_GOOGLE_CLIENT_ID || window.HOURPLANNER_GOOGLE_CLIENT_ID)) || '591961645314-2m5saoavkt97hgkc4iebgmcus0asnrk7.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID = (typeof window !== 'undefined' && window.LIFE_PLANNER_GOOGLE_CLIENT_ID) || '591961645314-2m5saoavkt97hgkc4iebgmcus0asnrk7.apps.googleusercontent.com';
 const GOOGLE_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
 const DRIVE_FILE_NAME = 'life-planner.json';
-const PREV_DRIVE_FILE = 'hourplanner.json';
-const LEGACY_DRIVE_FILE = 'tasks.json';
 const GOOGLE_FLAG_KEY = 'life-planner-g-on';
 const GOOGLE_G = '<svg class="g-mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.1-11.3-8l-6.5 5C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>';
 
 let gToken = null, gExpiry = 0, gFileId = null, gTokenClient = null;
 let gAuthNeeded = false, gReady = false, gInteractive = false, gWaitTries = 0, gSilentTried = false;
-let syncing = false, syncDebounce = null, lastRemoteCheck = 0, syncNote = 'Saved on this device', lastMigratedCount = 0;
+let syncing = false, syncDebounce = null, lastRemoteCheck = 0, syncNote = 'Saved on this device';
 
 function googleConfigured() { return !!GOOGLE_CLIENT_ID && !String(GOOGLE_CLIENT_ID).startsWith('PASTE_'); }
 function signedIn() { return !!gToken && Date.now() < gExpiry; }
@@ -7087,7 +5771,7 @@ function renderGoogleCard() {
   }
   const note = on
     ? 'Your planner syncs privately to the hidden app folder in your own Google Drive (<b>life-planner.json</b>). Nothing passes through any Life Planner server.'
-    : 'Uses Google Sign-In and Drive’s private app folder. Your first connection can also bring over an earlier planner backup, or tasks from Tasks on Drive. Google Sign-In needs the planner opened over <b>https://</b> or <b>http://localhost</b> and this site’s domain allowed for the Google OAuth client.';
+    : 'Uses Google Sign-In and Drive’s private app folder (life-planner.json). Nothing passes through any Life Planner server. Google Sign-In needs the planner opened over <b>https://</b> or <b>http://localhost</b> and this site’s domain allowed for the Google OAuth client.';
   return '<section class="card set-card google-card" id="googleCard"><h3>Google Drive sync</h3>' +
     '<div class="gc-row"><span class="gc-badge">' + GOOGLE_G + '</span><div class="gc-status"><b>' + esc(info.cardTitle) + '</b><span>' + esc(info.cardSub) + '</span></div><span class="gc-dot ' + info.dot + '"></span></div>' +
     '<div class="sync-actions">' + actions + '</div>' +
@@ -7134,7 +5818,7 @@ function initGoogleClient() {
           updateSyncUI();
           if (res === 'fail') { if (interactive) toast('Signed in, but Google Drive sync could not finish — ' + syncNote, '⚠️'); }
           else if (interactive) announceSyncResult(res, true);
-          else if (res === 'pulled' || res === 'migrated' || res === 'migrated_prev') announceSyncResult(res, false);
+          else if (res === 'pulled') announceSyncResult(res, false);
         });
       },
       error_callback: () => {
@@ -7262,38 +5946,6 @@ async function pullAndApplyExisting(meta, interactive) {
     return true;
   } catch (e) { syncing = false; handleSyncError(e); if (interactive) toast('Google Drive download could not finish — ' + syncNote, '⚠️'); return false; }
 }
-async function migrateLegacyFromDrive() {
-  try {
-    const old = await findDriveFile(LEGACY_DRIVE_FILE);
-    if (!old) return 0;
-    let legacy = null;
-    try { legacy = await pullDriveFile(old.id); } catch (e) { return 0; }
-    if (!legacy || !Array.isArray(legacy.tasks)) return 0;
-    const n = replaceLegacyTasks(legacy);
-    if (n > 0) {
-      markDirty(); checkTrophies(true); persist(); updateChrome(); renderView();
-    }
-    return n;
-  } catch (e) { return 0; }
-}
-/* Carry over a Google Drive backup made by the earlier Hourplanner app, then save it under the new file name. */
-async function migratePreviousPlannerFromDrive() {
-  try {
-    const old = await findDriveFile(PREV_DRIVE_FILE);
-    if (!old) return false;
-    let remote = null;
-    try { remote = await pullDriveFile(old.id); } catch (e) { return false; }
-    if (!validRemotePayload(remote)) return false;
-    const data = remote.data || remote;
-    if (data.settings) { data.settings.theme = 'lull'; data.settings.accent = ''; }
-    const prevAt = Math.max(Number(remote.updatedAt) || 0, Date.parse(old.modifiedTime || '') || 0) || Date.now();
-    gFileId = null;
-    applyRemoteState(data, prevAt);
-    if (state.sync) { state.sync.dirty = true; state.sync.lastDirtyAt = Date.now(); }
-    markDirty(); persist(); updateChrome(); renderView();
-    return true;
-  } catch (e) { return false; }
-}
 async function driveAfterSignIn(opts = {}) {
   const interactive = !!opts.interactive;
   if (!signedIn()) return 'fail';
@@ -7331,23 +5983,15 @@ async function driveAfterSignIn(opts = {}) {
     syncNote = 'Synced just now'; persist(); updateSyncUI();
     return 'none';
   }
-  // No Life Planner file in Drive yet: carry over an earlier Hourplanner backup if present,
-  // otherwise pull tasks from the old Tasks file, then create the new Drive file.
+  // No Life Planner file in Drive yet: create it from what is on this device.
   syncing = false; syncNote = 'Preparing Google Drive…'; updateSyncUI();
-  let hadPrev = false;
-  try { hadPrev = await migratePreviousPlannerFromDrive(); } catch (e) { hadPrev = false; }
-  if (!hadPrev) lastMigratedCount = await migrateLegacyFromDrive();
   const ok = await pushCurrentToDrive({ toast: false });
-  if (!ok) return 'fail';
-  if (hadPrev) return 'migrated_prev';
-  return lastMigratedCount > 0 ? 'migrated' : 'pushed';
+  return ok ? 'pushed' : 'fail';
 }
 function announceSyncResult(res, firstTime) {
   if (res === 'none') toast(firstTime ? 'Signed in with Google — Google Drive is already up to date.' : 'Google Drive is already up to date.', '☁️');
   else if (res === 'pushed') toast(firstTime ? 'Signed in with Google — planner saved to Google Drive.' : 'Saved to Google Drive.', '☁️');
   else if (res === 'pulled') toast(firstTime ? 'Signed in with Google — planner updated from Google Drive.' : 'Updated from Google Drive.', '☁️');
-  else if (res === 'migrated') toast('Moved ' + lastMigratedCount + ' tasks from Tasks on Google Drive and synced your planner.', '📥');
-  else if (res === 'migrated_prev') toast('Carried your earlier planner over and synced it to Google Drive.', '☁️');
 }
 async function syncNowInteractive() {
   if (!signedIn()) { signInWithGoogle(); return; }

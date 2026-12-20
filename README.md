@@ -1,63 +1,139 @@
-# Life Planner — Lull, after dark
+# Life Planner
 
-A calm, private, single-page life planner that opens **directly on the planner** — no marketing page.
+**A calm, private, all-in-one life planner that makes you want to show up for your day.**
 
-This folder is the **Life Planner** build: the earlier Hourplanner app with the same features, now wearing the dark liquid-neumorphic **Lull** look from the “Lull, after dark” reference and renamed **Life Planner** everywhere. It is deployed as its own GitHub Pages site so the original Hourplanner site remains available.
+Life Planner brings your tasks, habits, goals, calendar, week plan, journal, self-care, money, notes, reading, vision board and weekly reset into one beautiful, quiet workspace. It opens straight onto Today, works offline as an installable app, and — if you want — syncs privately to your own Google Drive. No account wall, no server, no ads, no tracking.
 
-- **Live:** the GitHub Pages site
-- **Repo:** the GitHub repository
+[Open it locally](#open-it) · [Publish your own](#publish-on-github-pages) · [Google Drive sync](#google-drive-sync-optional)
 
-## What is new in this variant
+![Life Planner — Today dashboard in the Lull theme](screenshots/today-lull.png)
 
-- **Lull theme is the default** across all 15 planner spaces: deep charcoal (`#1b2129`) surfaces, soft outer-raised / inner-recessed neumorphic cards, coral-orange accent (`#ff9a63 → #ff6a45 → #ff5a36`), rounded **Plus Jakarta Sans** type (embedded variable font, works offline).
-- **Custom wide Today dashboard** inspired by the reference video:
-  - big date + live clock (click it for **Pause** / **Reset**), greeting, level badge
-  - recessed “current/next block” pill with calendar and add-event shortcuts
-  - **focus dial** with live progress arc, hand and small duration caption, 25/50 min duration chips and **Begin focus** / **Reset** buttons (tapping the dial also starts or pauses)
-  - **liquid ambience blob** with 4 generative Web Audio soundscapes (Rainfall, Window rain, Ocean hush, Night static) and previous / play-pause / next controls; the blob only melts while playing and the sound stops when you leave Today
-  - **Today’s intention** line and three **at-a-glance** counters (events, tasks due, habits) inside the hero on wide screens
-  - tappable **liquid water vessel** (tap a height to set today’s glasses), **Breathe** orb linking to Care, one-hour **Do not disturb** switch and a **day-streak ring** linking to Habits
-  - quick capture, Today’s rhythm timeline, Today’s promises, Little things that count (habits) and a sleep snapshot
-  - layout widens to **1180px** on desktop; hero switches to three columns (timer · intention · sound) from 1280px and stacks cleanly on tablet/mobile
-- **Neumorphic sidebar** with raised brand tile, pillow profile/Google cards, recessed nav tray, recessed icon wells, raised hover/active pills and inset badges.
-- **All other spaces** (Calendar, Week plan, Tasks, Habits, Goals & garden, Journal, Care, Money, Notes, Library, Vision, Weekly reset, Trophies, Settings) restyled in Lull; modals, toasts, inputs, dropdowns and the mobile layout included.
-- **Six moods** in Settings → Theme & mood: Lull (default) plus Linen, Sage, Blush, Dusk and Ember. Every theme keeps the same neumorphic layout, Today dashboard and sidebar; only the colour tokens (`--l-*`) change.
-- **Task time & estimate support:** tasks can now carry an optional time (shown beside the due date and editable in the task modal) and the 10-minute estimate from the CSV is preserved.
-- **Brand rename** everywhere user-facing: page title, sidebar, manifest/PWA name, backup file name, sync copy, README and a new dark liquid-blob icon set.
+## Why you'll love it
 
-## Open
+- **One calm place for your whole life** — 15 thoughtfully designed spaces covering everything people actually want to do, be and become.
+- **A Today page that feels alive** — live clock, focus dial, generative soundscapes, daily intention, water, breathing, streaks and a clear view of what matters now.
+- **Ready from the very first second** — opens with an aspirational sample life across every space (and all sample dates are relative to today, so it always looks fresh). Keep what you like, start from a clean slate, or reload the sample anytime.
+- **Truly private** — everything lives in your browser. Google Drive sync is optional and goes only to your own hidden Drive app folder. There is no Life Planner server.
+- **Works offline, installs like an app** — PWA manifest, icons, service worker cache and an embedded font (Plus Jakarta Sans) so it looks the same with zero internet.
+- **Beautiful in every mood** — six complete themes: **Lull** (liquid dark, default), **Linen**, **Sage**, **Blush**, **Dusk** and **Ember** — plus custom accent colours, a background photo and a responsive layout from mobile to widescreen.
+- **No build step, no dependencies** — one self-contained `index.html` and a handful of static assets. Drop it on any static host and it works.
 
-- **Live:** the GitHub Pages site
-- **Offline / local:** double-click `index.html` (everything works offline; Google Sign-In needs an `http://localhost` or `https://` origin) or run `npx serve life-planner` and open the printed URL.
-- **Google Sign-In:** the live site uses the same `the GitHub Pages site` origin as Hourplanner, so the existing OAuth JavaScript origin covers it. If you later move the planner to a different domain, add that origin to the Google OAuth client’s **Authorised JavaScript origins**.
+## What's inside
 
-## Separate storage & Google Drive sync (safe to run beside the live app)
+| Space | What it does |
+| --- | --- |
+| **Today** | Live clock (tap to pause/reset), next-up bar, focus timer with 25/50-minute dial and **Begin focus / Reset**, four generative Web Audio soundscapes (Rainfall, Window rain, Ocean hush, Night static), daily intention, day-at-a-glance counters, tappable water vessel, breathing orb, one-hour Do Not Disturb, day-streak ring, today's rhythm timeline, promises, habits and sleep snapshot. |
+| **Calendar** | Monthly calendar, add/edit/delete events with title, date, start/end time, category, location and notes. Colour-coded categories, day agenda modal and one-tap back to today. |
+| **Week plan** | A tray of flexible cards with time estimates and colour categories. Drag or tap cards onto days, set per-day capacity, and see how full each day really is. |
+| **Tasks** | Today, Upcoming, Someday, Done and All views; due date and time, priority, area, project/list, time estimate, pinned flag and notes. Inline add, edit, move to tomorrow, complete and delete. |
+| **Habits** | Daily and weekday-scheduled habits with emoji, colour, completion history, streaks and a one-tap check-in. |
+| **Goals & garden** | Goals with target, current progress, unit, why it matters and deadline. Log progress, run the yearly "what if" simulator and watch your garden grow. |
+| **Journal** | A mood face (5 moods), a one-line entry and three good things for any day. Browse your month at a glance, jump between days and clear or rewrite entries. |
+| **Care** | Water intake toward your daily goal, sleep hours with a restedness label, and a guided 4-7-8 breathing orb that counts your cycles. |
+| **Money** | Monthly budgets, expense tracking with 8 categories, month navigation, quick add and five currencies (₹ default, $, €, £, ¥) with rupee-first formatting for Indian users. |
+| **Notes** | Sticky notes in five paper colours, pin to top, search, edit and delete. |
+| **Library** | Want-to-read, currently reading and finished shelves. Log pages quickly (+10 or custom), finish a book, start the next one and see reading progress. |
+| **Vision board** | Vision cards with hand-painted generative artwork or your own image, a "next tiny step" that can be ticked done, pinning and editing. |
+| **Weekly reset** | A guided reset ritual: what went well, what to let go, three priorities for next week and a word for the week. Finishing creates pinned tasks for Monday and keeps a history of past resets. |
+| **Trophies** | 36 achievements to unlock, plus levels, XP and a streak ring that fills as you show up for your habits. |
+| **Settings** | Profile name, six themes, custom accent, background photo, currency, water goal, Google Drive sync, backup export/import, reload sample and start fresh. |
 
-This variant uses its own keys so it never overwrites the live Hourplanner data on the same device or in Drive:
+### Quick capture
 
-| | Live Hourplanner | This variant |
-| --- | --- | --- |
-| Local storage key | `hourplanner.v1` | `life-planner.v1` |
-| Drive file | `hourplanner.json` | `life-planner.json` |
-| Sync flag | `hourplanner-g-on` | `life-planner-g-on` |
-| Backup export `app` | `hourplanner` | `life-planner` |
-| Service worker cache | `hourplanner-v2` | `life-planner-v1` |
+One box understands natural language and routes it to the right space:
 
-- OAuth client ID is unchanged: `591961645314-2m5saoavkt97hgkc4iebgmcus0asnrk7.apps.googleusercontent.com` (Drive `drive.appdata` scope).
-- Fresh installs start with the **67 planner items from the 2026-12-19 JSON export**, saved under `life-planner.v1`.
-- **First connection:** if `life-planner.json` is not in Drive yet, the app looks for an earlier **`hourplanner.json`** backup (carries it over as your planner, forces the Lull theme on the migrated copy and saves it as `life-planner.json`). If that is missing too, it falls back to the old Tasks `tasks.json` tasks. This is existing sync behaviour: signing in with a Google account that already has a Hourplanner backup will carry that backup over instead of the CSV seed.
-- If `life-planner.json` exists and this device has fresh local edits, you get the same choice as before: download Drive or keep this device and upload.
-- **Settings → Google Drive sync** gives you **Sync now**, **Upload this device**, **Download from Drive** and **Sign out**.
-- Backups: **Settings → Export** downloads `life-planner-backup-YYYY-MM-DD.json` (`app: "life-planner"`, v2). **Import backup** accepts this variant's backups, live Hourplanner backups and old Tasks exports.
+- `Dentist friday 3pm` → calendar event
+- `Groceries ₹420` → money expense
+- `Call mum tomorrow` → task due tomorrow
+- `Read 20 pages` → library progress
+- `Water +2` → glasses of water
+
+Press **`N`** anywhere (outside a text field) to open quick capture.
+
+### Keyboard shortcuts
+
+| Key | Action |
+| --- | --- |
+| `N` | Quick capture |
+| `1` | Today |
+| `2` | Calendar |
+| `3` | Tasks |
+| `4` | Journal |
+| `5` | Money |
+| `H` | Habits |
+| `Esc` | Close the open modal / sidebar |
+
+`Tab` and `Enter`/`Space` work as expected through buttons and controls.
+
+## The sample life (fresh install)
+
+A fresh install opens with a ready-made, universal sample planner so every space is alive immediately:
+
+- **37 tasks** (19 open, 18 done) across 10 projects — Career Growth, Health & Fitness, Money & Finance, Learning, Relationships, Travel, Home & Life, Side Project, Mindfulness and Weekly Planning
+- **7 daily habits** — reading, movement, water, meditation, sleep, a skill and connecting with people
+- **6 goals** — books, movement hours, journal lines, new places, savings and shared meals
+- **16 calendar events**, **7 week-plan cards** and **8 journal pages**
+- **Care entries** for water, sleep and breathing; a **₹45,000 monthly budget** with sample expenses
+- **4 notes**, **8 books** on the shelves, **5 vision cards** and a **past weekly reset**
+
+Every sample date is calculated relative to today. Go to **Settings → Reload sample** to restore it (your profile name is kept), or **Start fresh** to begin with an empty planner.
+
+## Open it
+
+- **Try the live demo:** the published GitHub Pages site (see **Settings → Pages**)
+- **Offline / local:** double-click `index.html`. Everything except Google sign-in works immediately, including saving to browser storage.
+- **Installable PWA / Google sign-in:** serve the folder over `http://localhost` or `https://`:
+  ```bash
+  npx serve .
+  ```
+  Then open the printed URL. On Chrome/Edge you can install it as an app from the address bar; on mobile use "Add to Home Screen".
+
+## Publish on GitHub Pages
+
+1. Create a new GitHub repository and upload the contents of this folder (`index.html`, `manifest.webmanifest`, `sw.js`, `icons/`, `favicon.ico`, `apple-touch-icon.png`, `.nojekyll`, `_headers`, `README.md`, `screenshots/`).
+2. In the repository go to **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/(root)`, then save.
+4. GitHub serves the planner at `https://<your-username>.github.io/<repo-name>/`.
+
+`.nojekyll` keeps every asset served as-is; `_headers` adds sensible caching if you also host on Netlify or Cloudflare Pages. No build step or environment variables are required.
+
+## Google Drive sync (optional)
+
+The planner is fully usable without an account. If you want cross-device sync:
+
+- Sign-in uses Google Identity Services with the `drive.appdata` scope. The planner creates a single hidden file, `life-planner.json`, inside your own Google Drive app folder. Nothing passes through any Life Planner server.
+- While signed in, changes auto-save to Drive; **Sync now**, **Upload this device** and **Download from Drive** give you manual control. If both this device and Drive have changes, you choose which one wins.
+- The bundled Google OAuth client ID is pre-configured for the live demo origin. **For your own deployment**, create an OAuth 2.0 Web client in Google Cloud Console, enable the Google Drive API, add your site's origin (e.g. `https://<your-username>.github.io`) to **Authorised JavaScript origins**, and add your client ID in `index.html` before the main planner script:
+  ```html
+  <script>window.LIFE_PLANNER_GOOGLE_CLIENT_ID = 'YOUR_CLIENT_ID.apps.googleusercontent.com';</script>
+  ```
+- Google sign-in requires `https://` or `http://localhost` (not a `file://` page). Offline use works everywhere.
+
+## Your data & privacy
+
+Your data belongs to you:
+
+| What | Where |
+| --- | --- |
+| Local planner data | Browser `localStorage` under `life-planner.v1` |
+| Google Drive copy (optional) | `life-planner.json` in your Drive app-data folder |
+| Sync preference flag | `localStorage` under `life-planner-g-on` |
+| Backup export | `life-planner-backup-YYYY-MM-DD.json`, `app: "life-planner"`, version 2 |
+| Offline cache | Service worker cache `life-planner-v1` |
+
+- **No backend, no analytics, no tracking, no ads.** The only external requests are Google's sign-in script (loaded for the optional Google button) and the Google Drive API when you connect; the embedded font needs no network at all.
+- **Export** in Settings downloads a complete JSON backup of every space and setting. **Import** restores a Life Planner backup and rejects unrelated files.
+- **Start fresh** erases local planner content; if signed in, it also replaces the Drive copy.
+- The service worker caches only the app shell, icons and manifest on your own origin; Google requests are never cached.
 
 ## Files
 
 ```
-life-planner/
-├─ index.html              ← the whole planner (HTML + CSS + JS inline, ~0.6 MB)
-├─ manifest.webmanifest    ← installable PWA manifest “Life Planner”
+.
+├─ index.html              ← the entire planner (HTML + CSS + JS inline, ~0.6 MB)
+├─ manifest.webmanifest    ← installable PWA manifest (“Life Planner”)
 ├─ sw.js                   ← offline service worker (cache life-planner-v1)
-├─ _headers                ← caching headers for Netlify-style hosts
+├─ _headers                ← optional cache headers for Netlify-style hosts
 ├─ .nojekyll               ← tells GitHub Pages to serve every file as-is
 ├─ favicon.ico
 ├─ apple-touch-icon.png
@@ -66,22 +142,11 @@ life-planner/
 │  ├─ icon-32.png
 │  ├─ icon-192.png
 │  └─ icon-512.png
+├─ screenshots/
+│  └─ today-lull.png
 └─ README.md
 ```
 
-## Default task list (2026-12-19 JSON)
+## Built with
 
-- **67 planner items from `tasks-2026-12-19.json`** (default seed for fresh installs): **65 tasks + 2 project boxes** (the unused “Renew MPCB certificate” and “Search for Aluminium Scrap Vendors” projects become top-level items) — **24 open / 43 completed**.
-  - Preserves due dates, priorities, areas, 10 project names, notes, completion dates and the 10-minute estimate for “Send Stock Ledger to CA Sancheti Sir”.
-  - Due times for 4 tasks are preserved and editable: `12:50`, `13:00`, `13:00`, `17:00`.
-  - The 2 sub-tasks (“Get Documents from Navnath sir from CA Office” and “Prepare Sample Approval Request Draft on Letterhead of 3 Firms”) keep a “Sub-task of: …” note.
-  - 23 repeating tasks keep their repeat notes (daily reading, monthly reminders/SIP/tally tasks).
-  - Includes the Indian Overseas Bank Loan tasks and the latest statuses from the JSON export.
-- **Rupee-first money:** default currency **₹** everywhere (quick capture, Money, budgets, expenses, goals), sample budget **₹45,000**. Other currencies remain in Settings.
-- All 36 trophies, goals & garden simulator, journal, care, notes, library, vision board, weekly reset, week plan, calendar, PWA/offline and keyboard shortcuts (`N` capture · `1` Today · `2` Calendar · `3` Tasks · `4` Journal · `5` Money · `H` Habits · `Esc` close).
-
-## Privacy
-
-- Local data lives in this browser under `life-planner.v1`.
-- With Google connected, a copy syncs only to your own Google Drive hidden app folder as `life-planner.json`; there is no server, no analytics and no tracking.
-- The app shell, icons and manifest are cached by `sw.js`; Google Sign-In and Drive API requests are never cached.
+Hand-crafted vanilla HTML, CSS and JavaScript — no frameworks, no bundler, no runtime dependencies. Plus Jakarta Sans (variable) is embedded in `index.html` under the SIL Open Font License. The Today dashboard, generative Web Audio soundscapes, SVG artwork, theme system and all 36 trophies are original to this project.
