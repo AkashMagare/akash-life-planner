@@ -9,7 +9,7 @@ This folder is the **Life Planner** build: the earlier Hourplanner app with the 
 
 ## What is new in this variant
 
-- **Lull theme is the default** across all 15 planner spaces: deep charcoal (`#1b2129`) surfaces, soft outer-raised / inner-recessed neumorphic cards, coral-orange accent (`#ff9a63 → #ff6a45 → #ff5a36`), rounded **Outfit** type (embedded, works offline).
+- **Lull theme is the default** across all 15 planner spaces: deep charcoal (`#1b2129`) surfaces, soft outer-raised / inner-recessed neumorphic cards, coral-orange accent (`#ff9a63 → #ff6a45 → #ff5a36`), rounded **Plus Jakarta Sans** type (embedded variable font, works offline).
 - **Custom wide Today dashboard** inspired by the reference video:
   - big date + live clock (click it for **Pause** / **Reset**), greeting, level badge
   - recessed “current/next block” pill with calendar and add-event shortcuts
