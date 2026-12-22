@@ -2682,7 +2682,7 @@ body.auth-locked #confetti{display:none!important}
 #authGate.leaving{opacity:0;transform:scale(1.014);pointer-events:none}
 #authGate::before,
 #authGate::after{
-  content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
+  content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none;
   transition:background .45s ease;
 }
 #authGate::before{
@@ -2855,14 +2855,15 @@ body.auth-locked #confetti{display:none!important}
   transition:top .22s ease, transform .22s ease, font-size .22s ease, letter-spacing .22s ease, color .3s ease;
 }
 .auth-input-box.is-float .auth-label,
-.auth-input-box:focus-within .auth-label{
-  top:16px;transform:none;font-size:11.5px;font-weight:600;letter-spacing:.015em;
+.auth-input-box:focus-within .auth-label,
+.auth-input-box:has(.auth-input:not(:placeholder-shown)) .auth-label{
+  top:13px;transform:none;font-size:11.5px;line-height:1.2;font-weight:600;letter-spacing:.015em;
 }
 .auth-field:focus-within .auth-label{color:var(--a-accent-deep)}
 .auth-field.is-error .auth-label{color:var(--a-error)}
 .auth-input{
-  position:absolute;left:0;right:0;bottom:10px;
-  width:100%;height:30px;line-height:30px;padding:0;margin:0;
+  position:absolute;left:0;right:0;bottom:9px;
+  width:100%;height:32px;line-height:32px;padding:0;margin:0;
   border:0;outline:0;background:transparent;
   color:var(--a-ink);font-family:inherit;
   font-size:clamp(13.25px,3.7vw,17px);font-weight:600;letter-spacing:-.015em;
@@ -2965,7 +2966,7 @@ body.auth-locked #confetti{display:none!important}
 @keyframes authCardPulse{0%,100%{transform:scale(1)}45%{transform:scale(.992)}}
 
 /* compact heights (landscape phones / short laptops) */
-@media (max-height:780px) and (min-width:481px){
+@media (max-height:840px) and (min-width:481px){
   #authGate{padding:76px 20px 24px}
   .auth-shell{width:min(430px,100%)}
   .auth-theme-toggle{top:-54px;width:88px;height:42px}
@@ -2984,8 +2985,8 @@ body.auth-locked #confetti{display:none!important}
   .auth-sub{margin-top:6px;font-size:14px}
   .auth-steps-wrap{margin-top:20px;height:70px}
   .auth-field{height:70px;border-radius:35px}
-  .auth-input-box.is-float .auth-label,.auth-input-box:focus-within .auth-label{top:14px}
-  .auth-input{bottom:9px;height:28px;line-height:28px}
+  .auth-input-box.is-float .auth-label,.auth-input-box:focus-within .auth-label,.auth-input-box:has(.auth-input:not(:placeholder-shown)) .auth-label{top:11px}
+  .auth-input{bottom:8px;height:28px;line-height:28px;font-size:16px}
   .auth-msg{margin-top:5px;min-height:18px;line-height:18px}
   .auth-submit{width:68px;height:68px;margin-top:8px}
   .auth-submit .auth-glyph{width:23px;height:23px}
@@ -3013,8 +3014,8 @@ body.auth-locked #confetti{display:none!important}
   .auth-steps-wrap{margin-top:24px;height:72px}
   .auth-field{height:72px;border-radius:36px;padding:0 10px 0 18px}
   .auth-field-ic{width:21px;height:21px;margin-right:10px}
-  .auth-input-box.is-float .auth-label,.auth-input-box:focus-within .auth-label{top:14px}
-  .auth-input{bottom:9px;height:29px;line-height:29px}
+  .auth-input-box.is-float .auth-label,.auth-input-box:focus-within .auth-label,.auth-input-box:has(.auth-input:not(:placeholder-shown)) .auth-label{top:12px}
+  .auth-input{bottom:8px;height:29px;line-height:29px}
   .auth-field-btn{width:42px;height:42px;margin-left:5px}
   .auth-msg{margin:7px 4px 0;min-height:18px;line-height:18px;font-size:12px}
   .auth-submit{width:74px;height:74px;margin-top:11px}
@@ -3027,6 +3028,13 @@ body.auth-locked #confetti{display:none!important}
   .auth-field-ic{margin-right:8px}
   .auth-field-btn{width:40px;height:40px}
   .auth-title{font-size:29px}
+}
+@media (max-width:340px){
+  .auth-card{padding:22px 12px 26px;border-radius:40px}
+  .auth-field{padding:0 6px 0 14px}
+  .auth-field-ic{width:19px;height:19px;margin-right:6px}
+  .auth-field-btn{width:36px;height:36px;margin-left:4px}
+  .auth-input{font-size:12px}
 }
 
 /* respect reduced motion */
@@ -3104,7 +3112,7 @@ body.auth-locked #confetti{display:none!important}
       </span>
     </button>
 
-    <form class="auth-card" id="authForm" novalidate autocomplete="on">
+    <form class="auth-card" id="authForm" novalidate autocomplete="off">
       <div class="auth-mode" aria-label="Sign in to Life Planner">
         <span class="auth-mode-on">Sign in</span>
         <span class="auth-mode-brand"><i aria-hidden="true"></i>Life Planner</span>
@@ -3143,9 +3151,9 @@ body.auth-locked #confetti{display:none!important}
         <div class="auth-step on" data-step="1" id="authStep1">
           <div class="auth-field" id="authEmailField">
             <svg class="auth-glyph auth-field-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg>
-            <div class="auth-input-box is-float" id="authEmailBox">
+            <div class="auth-input-box" id="authEmailBox">
               <label class="auth-label" for="authEmail">Email</label>
-              <input class="auth-input" id="authEmail" name="email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="120" value="planner-owner@lifeplanner.local" aria-describedby="authMsg">
+              <input class="auth-input" id="authEmail" name="email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" placeholder=" " aria-describedby="authMsg">
             </div>
             <button type="button" class="auth-field-btn" id="authEmailClear" aria-label="Clear email" title="Clear email">
               <svg class="auth-glyph auth-ic-sm" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
@@ -3158,7 +3166,7 @@ body.auth-locked #confetti{display:none!important}
             <svg class="auth-glyph auth-field-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"/></svg>
             <div class="auth-input-box" id="authPasswordBox">
               <label class="auth-label" for="authPassword">Password</label>
-              <input class="auth-input" id="authPassword" name="password" type="password" autocomplete="current-password" maxlength="128" aria-describedby="authMsg">
+              <input class="auth-input" id="authPassword" name="password" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="128" placeholder=" " aria-describedby="authMsg">
             </div>
             <button type="button" class="auth-field-btn" id="authPasswordToggle" aria-label="Show password" aria-pressed="false" title="Show password">
               <svg class="auth-glyph auth-ic-sm auth-eye-show" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -7027,6 +7035,11 @@ function updateAuthEmailState() {
   authEls.clearBtn.disabled = !hasText;
 }
 
+function updateAuthPasswordState() {
+  if (!authEls) return;
+  authEls.passwordBox.classList.toggle('is-float', authEls.password.value.length > 0);
+}
+
 function updateAuthEye(showing) {
   if (!authEls) return;
   authEls.password.type = showing ? 'text' : 'password';
@@ -7095,9 +7108,10 @@ function resetAuthFormState() {
   authEls.email.readOnly = false;
   authEls.password.readOnly = false;
   authEls.pwToggle.disabled = false;
-  authEls.email.value = LP_AUTH_EMAIL;
+  authEls.email.value = '';
   authEls.password.value = '';
   updateAuthEmailState();
+  updateAuthPasswordState();
   updateAuthEye(false);
 }
 
@@ -7105,6 +7119,7 @@ function completeAuthSuccess() {
   if (!authEls) return;
   authStoreSet(LP_AUTH_KEY, '1');
   authEls.password.value = '';
+  updateAuthPasswordState();
   updateAuthEye(false);
   const alreadyBooted = typeof plannerBooted !== 'undefined' && plannerBooted;
   document.body.classList.remove('auth-locked');
@@ -7196,6 +7211,7 @@ function handleAuthSubmit(e) {
 function handleAuthBack() {
   if (!authEls || authBusy) return;
   authEls.password.value = '';
+  updateAuthPasswordState();
   updateAuthEye(false);
   clearAuthError();
   setAuthStep(1, { focus: true, focusStep: 1 });
@@ -7219,7 +7235,7 @@ function lockPlanner() {
   authEls.gate.classList.remove('hidden', 'leaving');
   authEls.gate.setAttribute('aria-hidden', 'false');
   syncThemeMeta();
-  setAuthStep(2, { focus: true, focusStep: 2 });
+  setAuthStep(1, { focus: true, focusStep: 1 });
 }
 
 function initAuthGate() {
@@ -7249,8 +7265,10 @@ function initAuthGate() {
   };
 
   applyAuthTheme(authStoreGet(LP_AUTH_THEME_KEY) === 'dark' ? 'dark' : 'light', false);
-  authEls.email.value = LP_AUTH_EMAIL;
+  authEls.email.value = '';
+  authEls.password.value = '';
   updateAuthEmailState();
+  updateAuthPasswordState();
   updateAuthEye(false);
 
   authEls.form.addEventListener('submit', handleAuthSubmit);
@@ -7262,6 +7280,7 @@ function initAuthGate() {
     if (authStep === 1 && authEls.msg.classList.contains('on')) clearAuthError();
   });
   authEls.password.addEventListener('input', () => {
+    updateAuthPasswordState();
     if (authEls.msg.classList.contains('on')) clearAuthError();
   });
   authEls.clearBtn.addEventListener('click', () => {

@@ -12,7 +12,7 @@ Life Planner brings your tasks, habits, goals, calendar, week plan, journal, sel
 
 - **One calm place for your whole life** — 15 thoughtfully designed spaces covering everything people actually want to do, be and become.
 - **A Today page that feels alive** — live clock, focus dial, generative soundscapes, daily intention, water, breathing, streaks and a clear view of what matters now.
-- **A welcome screen that feels like you** — a soft neumorphic sign-in gate in light or dark, with an email step, password step, progress arc and smooth success animation. Sign in once and this device remembers you until you choose **Lock planner now** in Settings.
+- **A welcome screen that feels like you** — a soft neumorphic sign-in gate in light or dark, with an email step, password step, progress arc and smooth success animation. Email starts blank so you type it yourself, with no pre-fill or autofill. Sign in once and this device remembers you until you choose **Lock planner now** in Settings.
 - **Ready from the very first second** — after sign-in, opens with an aspirational sample life across every space (and all sample dates are relative to today, so it always looks fresh). Keep what you like, start from a clean slate, or reload the sample anytime.
 - **Truly private** — everything lives in your browser. The welcome screen gates the app on this device, and optional Google Drive sync goes only to your own hidden Drive app folder. There is no Life Planner server.
 - **Works offline, installs like an app** — PWA manifest, icons, service worker cache and an embedded font (Plus Jakarta Sans) so it looks the same with zero internet.
@@ -122,7 +122,7 @@ Your data belongs to you:
 | Google Drive copy (optional) | `life-planner.json` in your Drive app-data folder |
 | Sync preference flag | `localStorage` under `life-planner-g-on` |
 | Backup export | `life-planner-backup-YYYY-MM-DD.json`, `app: "life-planner"`, version 2 |
-| Offline cache | Service worker cache `life-planner-v1` |
+| Offline cache | Service worker cache `life-planner-v2` |
 
 - **No backend, no analytics, no tracking, no ads.** The welcome screen is a client-side gate built into the static page, so it keeps casual eyes out on your device but is not server-side authentication. The only external requests are Google's sign-in script (loaded for the optional Google button) and the Google Drive API when you connect; the embedded font needs no network at all.
 - **Export** in Settings downloads a complete JSON backup of every space and setting. **Import** restores a Life Planner backup and rejects unrelated files.
@@ -135,7 +135,7 @@ Your data belongs to you:
 .
 ├─ index.html              ← the entire planner (HTML + CSS + JS inline, ~0.6 MB)
 ├─ manifest.webmanifest    ← installable PWA manifest (“Life Planner”)
-├─ sw.js                   ← offline service worker (cache life-planner-v1)
+├─ sw.js                   ← offline service worker (cache life-planner-v2)
 ├─ _headers                ← optional cache headers for Netlify-style hosts
 ├─ .nojekyll               ← tells GitHub Pages to serve every file as-is
 ├─ favicon.ico
