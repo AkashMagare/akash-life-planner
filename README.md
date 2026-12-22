@@ -2,7 +2,7 @@
 
 **A calm, private, all-in-one life planner that makes you want to show up for your day.**
 
-Life Planner brings your tasks, habits, goals, calendar, week plan, journal, self-care, money, notes, reading, vision board and weekly reset into one beautiful, quiet workspace. It opens straight onto Today, works offline as an installable app, and — if you want — syncs privately to your own Google Drive. No account wall, no server, no ads, no tracking.
+Life Planner brings your tasks, habits, goals, calendar, week plan, journal, self-care, money, notes, reading, vision board and weekly reset into one beautiful, quiet workspace. It opens with a calm sign-in welcome screen, works offline as an installable app, and — if you want — syncs privately to your own Google Drive. No sign-up, no server, no ads, no tracking.
 
 [Open it locally](#open-it) · [Publish your own](#publish-on-github-pages) · [Google Drive sync](#google-drive-sync-optional)
 
@@ -12,8 +12,9 @@ Life Planner brings your tasks, habits, goals, calendar, week plan, journal, sel
 
 - **One calm place for your whole life** — 15 thoughtfully designed spaces covering everything people actually want to do, be and become.
 - **A Today page that feels alive** — live clock, focus dial, generative soundscapes, daily intention, water, breathing, streaks and a clear view of what matters now.
-- **Ready from the very first second** — opens with an aspirational sample life across every space (and all sample dates are relative to today, so it always looks fresh). Keep what you like, start from a clean slate, or reload the sample anytime.
-- **Truly private** — everything lives in your browser. Google Drive sync is optional and goes only to your own hidden Drive app folder. There is no Life Planner server.
+- **A welcome screen that feels like you** — a soft neumorphic sign-in gate in light or dark, with an email step, password step, progress arc and smooth success animation. Sign in once and this device remembers you until you choose **Lock planner now** in Settings.
+- **Ready from the very first second** — after sign-in, opens with an aspirational sample life across every space (and all sample dates are relative to today, so it always looks fresh). Keep what you like, start from a clean slate, or reload the sample anytime.
+- **Truly private** — everything lives in your browser. The welcome screen gates the app on this device, and optional Google Drive sync goes only to your own hidden Drive app folder. There is no Life Planner server.
 - **Works offline, installs like an app** — PWA manifest, icons, service worker cache and an embedded font (Plus Jakarta Sans) so it looks the same with zero internet.
 - **Beautiful in every mood** — six complete themes: **Lull** (liquid dark, default), **Linen**, **Sage**, **Blush**, **Dusk** and **Ember** — plus custom accent colours, a background photo and a responsive layout from mobile to widescreen.
 - **No build step, no dependencies** — one self-contained `index.html` and a handful of static assets. Drop it on any static host and it works.
@@ -36,7 +37,7 @@ Life Planner brings your tasks, habits, goals, calendar, week plan, journal, sel
 | **Vision board** | Vision cards with hand-painted generative artwork or your own image, a "next tiny step" that can be ticked done, pinning and editing. |
 | **Weekly reset** | A guided reset ritual: what went well, what to let go, three priorities for next week and a word for the week. Finishing creates pinned tasks for Monday and keeps a history of past resets. |
 | **Trophies** | 36 achievements to unlock, plus levels, XP and a streak ring that fills as you show up for your habits. |
-| **Settings** | Profile name, six themes, custom accent, background photo, currency, water goal, Google Drive sync, backup export/import, reload sample and start fresh. |
+| **Settings** | Profile name, six themes, custom accent, background photo, currency, water goal, **Lock planner now**, Google Drive sync, backup export/import, reload sample and start fresh. |
 
 ### Quick capture
 
@@ -81,7 +82,7 @@ Every sample date is calculated relative to today. Go to **Settings → Reload s
 ## Open it
 
 - **Try the live demo:** the published GitHub Pages site (see **Settings → Pages**)
-- **Offline / local:** double-click `index.html`. Everything except Google sign-in works immediately, including saving to browser storage.
+- **Offline / local:** double-click `index.html` and sign in on the welcome screen. Everything except Google sign-in works immediately, including saving to browser storage. Use **Settings → Lock planner now** to return to the welcome screen.
 - **Installable PWA / Google sign-in:** serve the folder over `http://localhost` or `https://`:
   ```bash
   npx serve .
@@ -116,12 +117,14 @@ Your data belongs to you:
 | What | Where |
 | --- | --- |
 | Local planner data | Browser `localStorage` under `life-planner.v1` |
+| Unlock state (this device) | `localStorage` under `life-planner-auth.v1` |
+| Welcome screen theme | `localStorage` under `life-planner-auth-theme.v1` |
 | Google Drive copy (optional) | `life-planner.json` in your Drive app-data folder |
 | Sync preference flag | `localStorage` under `life-planner-g-on` |
 | Backup export | `life-planner-backup-YYYY-MM-DD.json`, `app: "life-planner"`, version 2 |
 | Offline cache | Service worker cache `life-planner-v1` |
 
-- **No backend, no analytics, no tracking, no ads.** The only external requests are Google's sign-in script (loaded for the optional Google button) and the Google Drive API when you connect; the embedded font needs no network at all.
+- **No backend, no analytics, no tracking, no ads.** The welcome screen is a client-side gate built into the static page, so it keeps casual eyes out on your device but is not server-side authentication. The only external requests are Google's sign-in script (loaded for the optional Google button) and the Google Drive API when you connect; the embedded font needs no network at all.
 - **Export** in Settings downloads a complete JSON backup of every space and setting. **Import** restores a Life Planner backup and rejects unrelated files.
 - **Start fresh** erases local planner content; if signed in, it also replaces the Drive copy.
 - The service worker caches only the app shell, icons and manifest on your own origin; Google requests are never cached.
