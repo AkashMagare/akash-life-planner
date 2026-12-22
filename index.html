@@ -7117,7 +7117,7 @@ function resetAuthFormState() {
 
 function completeAuthSuccess() {
   if (!authEls) return;
-  authStoreSet(LP_AUTH_KEY, '1');
+  authStoreDel(LP_AUTH_KEY);
   authEls.password.value = '';
   updateAuthPasswordState();
   updateAuthEye(false);
@@ -7138,19 +7138,6 @@ function completeAuthSuccess() {
     resetAuthFormState();
     setAuthStep(1);
   }, 320);
-}
-
-function enterPlannerInstantly() {
-  if (!authEls) { if (typeof init === 'function') init(); return; }
-  authStoreSet(LP_AUTH_KEY, '1');
-  document.body.classList.remove('auth-locked');
-  syncThemeMeta();
-  if (typeof init === 'function') init();
-  authEls.gate.classList.add('hidden');
-  authEls.gate.classList.remove('leaving');
-  authEls.gate.setAttribute('aria-hidden', 'true');
-  resetAuthFormState();
-  setAuthStep(1);
 }
 
 function handleAuthSubmit(e) {
@@ -7309,16 +7296,14 @@ function initAuthGate() {
 
   if (typeof registerServiceWorker === 'function') registerServiceWorker();
 
-  if (authStoreGet(LP_AUTH_KEY) === '1') {
-    enterPlannerInstantly();
-  } else {
-    document.body.classList.add('auth-locked');
-    gate.classList.remove('hidden', 'leaving');
-    gate.setAttribute('aria-hidden', 'false');
-    resetAuthFormState();
-    setAuthStep(1);
-    syncThemeMeta();
-  }
+  // Always start locked: never remember the unlock across visits or reloads.
+  authStoreDel(LP_AUTH_KEY);
+  document.body.classList.add('auth-locked');
+  gate.classList.remove('hidden', 'leaving');
+  gate.setAttribute('aria-hidden', 'false');
+  resetAuthFormState();
+  setAuthStep(1);
+  syncThemeMeta();
 }
 
 Object.assign(ACTIONS, { lockPlanner: () => lockPlanner() });

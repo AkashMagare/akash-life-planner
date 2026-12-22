@@ -12,7 +12,7 @@ Life Planner brings your tasks, habits, goals, calendar, week plan, journal, sel
 
 - **One calm place for your whole life** — 15 thoughtfully designed spaces covering everything people actually want to do, be and become.
 - **A Today page that feels alive** — live clock, focus dial, generative soundscapes, daily intention, water, breathing, streaks and a clear view of what matters now.
-- **A welcome screen that feels like you** — a soft neumorphic sign-in gate in light or dark, with an email step, password step, progress arc and smooth success animation. Email starts blank so you type it yourself, with no pre-fill or autofill. Sign in once and this device remembers you until you choose **Lock planner now** in Settings.
+- **A welcome screen that feels like you** — a soft neumorphic sign-in gate in light or dark, with an email step, password step, progress arc and smooth success animation. Email starts blank so you type it yourself, with no pre-fill or autofill. Every new visit or reload asks you to sign in again, and **Lock planner now** in Settings returns straight to the gate.
 - **Ready from the very first second** — after sign-in, opens with an aspirational sample life across every space (and all sample dates are relative to today, so it always looks fresh). Keep what you like, start from a clean slate, or reload the sample anytime.
 - **Truly private** — everything lives in your browser. The welcome screen gates the app on this device, and optional Google Drive sync goes only to your own hidden Drive app folder. There is no Life Planner server.
 - **Works offline, installs like an app** — PWA manifest, icons, service worker cache and an embedded font (Plus Jakarta Sans) so it looks the same with zero internet.
@@ -117,7 +117,7 @@ Your data belongs to you:
 | What | Where |
 | --- | --- |
 | Local planner data | Browser `localStorage` under `life-planner.v1` |
-| Unlock state (this device) | `localStorage` under `life-planner-auth.v1` |
+| Sign-in gate state | Not persisted — every visit/reload starts locked (`life-planner-auth.v1` is cleared on load and unlock) |
 | Welcome screen theme | `localStorage` under `life-planner-auth-theme.v1` |
 | Google Drive copy (optional) | `life-planner.json` in your Drive app-data folder |
 | Sync preference flag | `localStorage` under `life-planner-g-on` |
