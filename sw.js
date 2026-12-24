@@ -1,4 +1,4 @@
-const CACHE_NAME = 'life-planner-v4';
+const CACHE_NAME = 'life-planner-v5';
 const APP_SHELL = [
   './',
   './index.html',

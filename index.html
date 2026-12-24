@@ -338,8 +338,8 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
 .stat-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .stat-card{display:flex;align-items:center;gap:11px;padding:15px 16px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);min-width:0}
 .stat-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:18px;line-height:1;flex:none}
-.stat-card b{display:block;font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stat-card > div > span{display:block;font-size:11px;color:var(--ink-2);font-weight:550;margin-top:3px;line-height:1.3}
+.stat-card b{display:block;font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.28;padding-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat-card > div > span{display:block;font-size:11px;color:var(--ink-2);font-weight:550;margin-top:4px;line-height:1.3}
 .info-banner{display:flex;gap:10px;align-items:flex-start;padding:12px 15px;border-radius:15px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px dashed color-mix(in srgb,var(--accent) 32%,transparent);font-size:12.5px;line-height:1.55;color:var(--ink-2);margin-bottom:18px}
 .info-banner .ic{color:var(--accent);width:18px;height:18px;flex:none;margin-top:1px}
 .info-banner b{color:var(--ink);font-weight:650}
@@ -488,8 +488,6 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
 .tac-title-wrap input.t-title::placeholder{color:var(--muted);font-weight:500}
 .tac-project{flex:1.4 1 150px}
 .tac-due{flex:.95 1 128px}
-.tac-time{flex:.85 1 104px}
-.tac-mins{flex:0 1 76px}
 .tac-priority{flex:0 1 104px}
 .tac-repeat{flex:0 1 132px}
 .tac-repeat-days{flex:0 1 82px}
@@ -978,7 +976,7 @@ body[data-app-theme="ember"] .modal-root,body[data-app-theme="ember"] .toasts{--
   .week-add select.input{flex:1;width:auto}
   .tac-row-top{grid-template-columns:1fr}
   .tac-field{flex:1 1 calc(50% - 5px)}
-  .tac-mins,.tac-priority,.tac-repeat,.tac-repeat-days{flex:1 1 calc(33.333% - 7px)}
+  .tac-priority,.tac-repeat,.tac-repeat-days{flex:1 1 calc(33.333% - 7px)}
   .tac-add{flex:1 1 100%;width:100%}
   .tac-hint{margin-left:0;width:100%}
   .shelf{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
@@ -1667,15 +1665,33 @@ button.lull-vital{appearance:none}
 @keyframes lullBreathe{0%,100%{transform:scale(.94)}26%{transform:scale(1.035)}50%{transform:scale(1.035)}84%{transform:scale(.9)}}
 @keyframes lullOrbGlow{0%,100%{opacity:.82;transform:scale(.9)}30%{opacity:1;transform:scale(1.08)}52%{opacity:1;transform:scale(1.06)}86%{opacity:.78;transform:scale(.86)}}
 .lull-vital-col{display:flex;flex-direction:column;gap:16px}
-.lull-habits{flex:1;min-height:112px;padding:14px 16px 14px;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left}
-.lull-habits-top{display:flex;flex-direction:column;gap:1px;width:100%}
-.lull-habits-top b{font-size:12.2px;font-weight:500;color:var(--l-ink);white-space:nowrap;letter-spacing:-.005em}
-.lull-habits-top small{font-size:9.4px;color:var(--l-muted);white-space:nowrap}
-.lull-habits-count{display:flex;align-items:baseline;gap:3px;margin-top:auto}
-.lull-habits-count b{font-family:var(--sans);font-size:22px;font-weight:500;color:var(--l-ink);letter-spacing:-.03em;line-height:1}
-.lull-habits-count small{font-size:10.5px;color:var(--l-muted);font-weight:450}
-.lull-habits-bar{display:block;width:100%;height:7px;border-radius:999px;background:var(--l-well);box-shadow:inset 3px 4px 7px rgba(var(--l-sh),calc(0.55 * var(--l-sh-k)));overflow:hidden;margin-top:4px}
-.lull-habits-bar i{display:block;height:100%;width:var(--p,0%);border-radius:999px;background:linear-gradient(90deg,var(--l-acc-1),var(--l-acc-3));box-shadow:0 0 12px color-mix(in srgb,var(--l-accent) 45%,transparent);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.lull-habits{flex:1;min-height:122px;padding:13px 14px 13px;align-items:stretch;justify-content:space-between;gap:8px;text-align:left;cursor:default}
+.lull-habits.is-all-done{box-shadow:12px 14px 26px rgba(var(--l-sh),calc(0.5 * var(--l-sh-k))),-8px -8px 18px rgba(var(--l-hl),calc(0.026 * var(--l-hl-k))),inset 0 1px 0 rgba(var(--l-hl),calc(0.07 * var(--l-hl-k))),0 0 26px -6px color-mix(in srgb,var(--l-accent) 36%,transparent);animation:lullHabitAura 4.2s ease-in-out infinite}
+.lull-habits-go{appearance:none;background:transparent;border:0;padding:0;margin:0;width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:6px;text-align:left;cursor:pointer;color:inherit;font-family:var(--sans)}
+.lull-habits-go:hover .lull-habits-top b{color:var(--l-accent-l)}
+.lull-habits-top{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lull-habits-top b{font-size:12.4px;font-weight:500;color:var(--l-ink);white-space:nowrap;letter-spacing:-.005em;transition:color .2s}
+.lull-habits-top small{font-size:9px;color:var(--l-muted);white-space:nowrap}
+.lull-habits-count{display:flex;align-items:baseline;gap:2px;flex:none}
+.lull-habits-count b{font-family:var(--sans);font-size:18px;font-weight:500;color:var(--l-ink);letter-spacing:-.03em;line-height:1}
+.lull-habits-count small{font-size:10px;color:var(--l-muted);font-weight:450}
+.lull-habits-orbs{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:32px;width:100%}
+.lh-orb{appearance:none;position:relative;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(var(--l-edge-rgb),calc(0.05 * var(--l-edge-k)));background:var(--l-well);color:var(--l-ink-2);box-shadow:inset 4px 4px 8px rgba(var(--l-sh),calc(0.58 * var(--l-sh-k))),inset -2px -2px 6px rgba(var(--l-hl),calc(0.03 * var(--l-hl-k)));display:grid;place-items:center;font-size:13.5px;line-height:1;cursor:pointer;transition:transform .28s cubic-bezier(.3,1.35,.5,1),box-shadow .25s,background .25s,filter .25s}
+.lh-orb .lh-emo{filter:grayscale(.55) opacity(.72);transition:filter .25s,transform .25s}
+.lh-orb:hover{transform:translateY(-2px) scale(1.08);box-shadow:inset 3px 3px 6px rgba(var(--l-sh),calc(0.45 * var(--l-sh-k))),0 0 0 2px color-mix(in srgb,var(--l-accent) 28%,transparent)}
+.lh-orb:hover .lh-emo{filter:grayscale(0) opacity(1)}
+.lh-orb:active{transform:scale(.92)}
+.lh-orb.done{background:radial-gradient(circle at 36% 30%,var(--l-acc-hi) 0%,var(--l-acc-2) 48%,var(--l-acc-3) 100%);border-color:rgba(var(--l-edge-rgb),calc(0.24 * var(--l-edge-k)));box-shadow:0 0 14px 1px color-mix(in srgb,var(--l-accent) 50%,transparent),inset 0 1px 2px rgba(255,255,255,.38);animation:lullHabitPop .42s cubic-bezier(.25,1.4,.4,1),lullHabitPulse 3.6s ease-in-out infinite}
+.lh-orb.done .lh-emo{filter:none;transform:scale(1.02)}
+.lh-orb-add{width:auto;height:28px;padding:0 10px;border-radius:999px;font-size:10px;font-weight:500;color:var(--l-muted);gap:4px;display:inline-flex;align-items:center}
+.lh-orb-add:hover{color:var(--l-accent-l)}
+.lull-habits-bar{display:block;width:100%;height:7px;border-radius:999px;background:var(--l-well);box-shadow:inset 3px 4px 7px rgba(var(--l-sh),calc(0.55 * var(--l-sh-k)));overflow:hidden}
+.lull-habits-bar i{position:relative;display:block;height:100%;width:var(--p,0%);border-radius:999px;background:linear-gradient(90deg,var(--l-acc-1),var(--l-acc-3));box-shadow:0 0 12px color-mix(in srgb,var(--l-accent) 48%,transparent);overflow:hidden;transition:width .5s cubic-bezier(.3,1.25,.5,1)}
+.lull-habits-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(255,240,220,.5) 50%,transparent 80%);transform:translateX(-120%);animation:lullHabitShimmer 3.2s ease-in-out infinite}
+@keyframes lullHabitPop{0%{transform:scale(.76)}60%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes lullHabitPulse{0%,100%{box-shadow:0 0 10px 0 color-mix(in srgb,var(--l-accent) 42%,transparent),inset 0 1px 2px rgba(255,255,255,.34)}50%{box-shadow:0 0 18px 3px color-mix(in srgb,var(--l-accent) 60%,transparent),inset 0 1px 2px rgba(255,255,255,.46)}}
+@keyframes lullHabitShimmer{0%{transform:translateX(-120%)}65%,100%{transform:translateX(140%)}}
+@keyframes lullHabitAura{0%,100%{box-shadow:12px 14px 26px rgba(var(--l-sh),calc(0.5 * var(--l-sh-k))),-8px -8px 18px rgba(var(--l-hl),calc(0.026 * var(--l-hl-k))),inset 0 1px 0 rgba(var(--l-hl),calc(0.07 * var(--l-hl-k))),0 0 18px -6px color-mix(in srgb,var(--l-accent) 28%,transparent)}50%{box-shadow:12px 14px 26px rgba(var(--l-sh),calc(0.5 * var(--l-sh-k))),-8px -8px 18px rgba(var(--l-hl),calc(0.026 * var(--l-hl-k))),inset 0 1px 0 rgba(var(--l-hl),calc(0.09 * var(--l-hl-k))),0 0 30px -4px color-mix(in srgb,var(--l-accent) 46%,transparent)}}
 .lull-streak{flex:1;min-height:120px;justify-content:center;gap:7px;padding:12px}
 .lull-ring{width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--l-acc-2) calc(var(--p,0)*1%),var(--l-well) 0);display:grid;place-items:center;position:relative;box-shadow:0 0 18px -4px color-mix(in srgb,var(--l-accent) 35%,transparent)}
 .lull-ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:linear-gradient(145deg,var(--l-flat),var(--l-well-2));box-shadow:inset 4px 5px 9px rgba(var(--l-sh),calc(0.5 * var(--l-sh-k)))}
@@ -1810,17 +1826,17 @@ button.lull-vital{appearance:none}
 .app .week-done-banner .ic{color:var(--l-green-ink)}
 
 /* ---------- Tasks ---------- */
-.app .tabs{background:var(--l-well);padding:5px;border-radius:999px;box-shadow:inset 5px 6px 12px rgba(var(--l-sh),calc(0.5 * var(--l-sh-k))),inset -4px -4px 10px rgba(var(--l-hl),calc(0.025 * var(--l-hl-k)))}
+.app .tabs{background:var(--l-well);padding:5px;border-radius:999px;border:1px solid rgba(var(--l-edge-rgb),calc(0.11 * var(--l-edge-k)));box-shadow:inset 0 2px 6px rgba(var(--l-sh),calc(0.38 * var(--l-sh-k))),inset 5px 6px 12px rgba(var(--l-sh),calc(0.48 * var(--l-sh-k))),inset -4px -4px 10px rgba(var(--l-hl),calc(0.03 * var(--l-hl-k)))}
 .app .tab{color:var(--l-muted);font-weight:500;padding:8px 15px}
 .app .tab:hover{color:var(--l-ink)}
 .app .tab.on{background:linear-gradient(145deg,var(--l-flat-hi),var(--l-s2));color:var(--l-ink);font-weight:500;box-shadow:4px 5px 10px rgba(var(--l-sh),calc(0.48 * var(--l-sh-k))),inset 0 1px 0 rgba(var(--l-hl),calc(0.07 * var(--l-hl-k)))}
 .app .tab span{opacity:.55;font-weight:450}
 .app .task-add-form{background:linear-gradient(145deg,var(--l-flat),var(--l-well-2));border:1px solid rgba(var(--l-edge-rgb),calc(0.045 * var(--l-edge-k)));border-radius:24px;padding:16px 16px 13px;box-shadow:10px 12px 24px rgba(var(--l-sh),calc(0.42 * var(--l-sh-k))),-6px -6px 15px rgba(var(--l-hl),calc(0.022 * var(--l-hl-k))),inset 0 1px 0 rgba(var(--l-hl),calc(0.04 * var(--l-hl-k)))}
-.app .tac-title-wrap>.ic{color:var(--l-accent-l)}
+.app .tac-title-wrap>.ic{left:12px;color:var(--l-accent-l)}
 .app .tac-field>label{color:var(--l-muted)}
 .app .task-add-form .input{background-color:var(--l-well);border-color:rgba(var(--l-edge-rgb),calc(0.04 * var(--l-edge-k)));box-shadow:inset 4px 5px 9px rgba(var(--l-sh),calc(0.45 * var(--l-sh-k)));padding:8px 10px;border-radius:13px;color:var(--ink)}
 .app .task-add-form select.input{background-repeat:no-repeat;background-position:right 9px center;background-size:11px 11px;padding-right:26px}
-.app .tac-title-wrap input.t-title{color:var(--ink);font-size:13.8px}
+.app .task-add-form .tac-title-wrap input.t-title{color:var(--ink);font-size:13.8px;padding-left:34px}
 .app .tac-title-wrap input.t-title::placeholder{color:var(--l-muted-2)}
 .app .tac-chip{background:var(--l-well);border-color:rgba(var(--l-edge-rgb),calc(0.05 * var(--l-edge-k)));color:var(--l-ink-2);box-shadow:inset 2px 3px 6px rgba(var(--l-sh),calc(0.35 * var(--l-sh-k)));font-weight:450}
 .app .tac-chip:hover{color:var(--l-accent-l);border-color:color-mix(in srgb,var(--l-accent) 35%,transparent);background:color-mix(in srgb,var(--l-accent) 10%,transparent)}
@@ -2178,10 +2194,12 @@ button.lull-vital{appearance:none}
   .lull-vessel{width:52px;min-height:110px}
   .lull-orb{width:92px;height:92px}
   .lull-orb i{width:34px;height:34px}
-  .lull-habits{padding:12px 10px;min-height:104px}
+  .lull-habits{padding:11px 9px;min-height:108px;gap:6px}
   .lull-habits-top b{font-size:11px;white-space:normal;line-height:1.2}
-  .lull-habits-top small{font-size:8.6px;white-space:normal}
-  .lull-habits-count b{font-size:18px}
+  .lull-habits-top small{font-size:8.4px;white-space:normal}
+  .lull-habits-count b{font-size:16px}
+  .lull-habits-orbs{gap:4px;min-height:26px}
+  .lh-orb{width:24px;height:24px;font-size:11.5px}
   .lull-streak{min-height:106px;padding:8px}
   .lull-ring{width:58px;height:58px}
   .lull-ring b{font-size:16px}
@@ -3322,46 +3340,46 @@ function buildSampleState() {
 
   s.tasks = [
     /* Today */
-    { id: 't_plan_week', title: "Choose today's three priorities", notes: 'Keep it to three. Everything else can wait its turn.', due: t, dueTime: '08:15', priority: 'high', area: 'Personal', estimate: 10, pinned: true, project: 'Weekly Planning', done: false, completedAt: '' },
-    { id: 't_deep_work', title: 'Deep work: finish the project outline', notes: 'Phone in another room. One tab at a time.', due: t, dueTime: '09:30', priority: 'high', area: 'Job', estimate: 90, pinned: true, project: 'Career Growth', done: false, completedAt: '' },
-    { id: 't_move_30', title: 'Move for 30 minutes', notes: 'A brisk walk counts. So does dancing in the kitchen.', due: t, dueTime: '18:00', priority: 'medium', area: 'Health', estimate: 30, pinned: false, project: 'Health & Fitness', done: false, completedAt: '' },
-    { id: 't_inbox_zero', title: "Clear today's inbox", notes: 'Reply, file, or schedule. No perfect zero needed.', due: t, dueTime: '17:00', priority: 'low', area: 'Work', estimate: 20, pinned: false, project: 'Home & Life', done: false, completedAt: '' },
+    { id: 't_plan_week', title: "Choose today's three priorities", notes: 'Keep it to three. Everything else can wait its turn.', due: t, priority: 'high', area: 'Personal', pinned: true, project: 'Weekly Planning', done: false, completedAt: '' },
+    { id: 't_deep_work', title: 'Deep work: finish the project outline', notes: 'Phone in another room. One tab at a time.', due: t, priority: 'high', area: 'Job', pinned: true, project: 'Career Growth', done: false, completedAt: '' },
+    { id: 't_move_30', title: 'Move for 30 minutes', notes: 'A brisk walk counts. So does dancing in the kitchen.', due: t, priority: 'medium', area: 'Health', pinned: false, project: 'Health & Fitness', done: false, completedAt: '' },
+    { id: 't_inbox_zero', title: "Clear today's inbox", notes: 'Reply, file, or schedule. No perfect zero needed.', due: t, priority: 'low', area: 'Work', pinned: false, project: 'Home & Life', done: false, completedAt: '' },
     /* Upcoming */
-    { id: 't_slides', title: "Prepare slides for Monday's review", notes: 'Sub-task of: Quarterly review presentation · Keep it to five slides.', due: d(1), dueTime: '16:00', priority: 'medium', area: 'Job', estimate: 45, pinned: false, project: 'Career Growth', done: false, completedAt: '' },
-    { id: 't_read_chapter', title: 'Read one chapter of a book', notes: 'Twenty quiet minutes before bed.', due: d(1), priority: 'low', area: 'Hobby', estimate: 25, pinned: false, project: 'Learning', done: false, completedAt: '' },
-    { id: 't_savings', title: "Move this month's savings into the savings account", notes: 'Pay yourself first — even a small amount counts.', due: d(2), priority: 'high', area: 'Personal', estimate: 10, pinned: false, project: 'Money & Finance', done: false, completedAt: '' },
-    { id: 't_checkup', title: 'Book an annual health check-up', notes: 'Ask for the morning slot.', due: d(3), priority: 'medium', area: 'Health', estimate: 10, pinned: false, project: 'Health & Fitness', done: false, completedAt: '' },
-    { id: 't_call_friend', title: "Call a friend you haven't spoken to in a while", notes: 'No agenda — just to say hello.', due: d(4), priority: 'medium', area: 'Personal', estimate: 20, pinned: false, project: 'Relationships', done: false, completedAt: '' },
-    { id: 't_course', title: 'Finish one module of the online course', notes: 'Twenty minutes a day adds up. Repeats: Every week.', due: d(5), priority: 'medium', area: 'Study', estimate: 60, pinned: false, project: 'Learning', repeat: '1w', done: false, completedAt: '' },
-    { id: 't_budget', title: 'Review the monthly budget and subscriptions', notes: 'Cancel anything you have not used in 30 days.', due: d(6), priority: 'high', area: 'Personal', estimate: 30, pinned: false, project: 'Money & Finance', done: false, completedAt: '' },
-    { id: 't_daytrip', title: 'Plan a weekend day trip', notes: 'Pick somewhere within an hour and check the weather.', due: d(7), priority: 'low', area: 'Personal', estimate: 20, pinned: false, project: 'Travel', done: false, completedAt: '' },
-    { id: 't_backup', title: 'Back up laptop and phone photos', notes: 'Save one copy somewhere off the device.', due: d(9), priority: 'medium', area: 'Home', estimate: 25, pinned: false, project: 'Home & Life', done: false, completedAt: '' },
-    { id: 't_landing', title: 'Write the first draft of your side project', notes: 'An ugly first draft beats a perfect blank page.', due: d(10), priority: 'medium', area: 'Side Hustle', estimate: 60, pinned: false, project: 'Side Project', done: false, completedAt: '' },
+    { id: 't_slides', title: "Prepare slides for Monday's review", notes: 'Sub-task of: Quarterly review presentation · Keep it to five slides.', due: d(1), priority: 'medium', area: 'Job', pinned: false, project: 'Career Growth', done: false, completedAt: '' },
+    { id: 't_read_chapter', title: 'Read one chapter of a book', notes: 'Twenty quiet minutes before bed.', due: d(1), priority: 'low', area: 'Hobby', pinned: false, project: 'Learning', done: false, completedAt: '' },
+    { id: 't_savings', title: "Move this month's savings into the savings account", notes: 'Pay yourself first — even a small amount counts.', due: d(2), priority: 'high', area: 'Personal', pinned: false, project: 'Money & Finance', done: false, completedAt: '' },
+    { id: 't_checkup', title: 'Book an annual health check-up', notes: 'Ask for the morning slot.', due: d(3), priority: 'medium', area: 'Health', pinned: false, project: 'Health & Fitness', done: false, completedAt: '' },
+    { id: 't_call_friend', title: "Call a friend you haven't spoken to in a while", notes: 'No agenda — just to say hello.', due: d(4), priority: 'medium', area: 'Personal', pinned: false, project: 'Relationships', done: false, completedAt: '' },
+    { id: 't_course', title: 'Finish one module of the online course', notes: 'Twenty minutes a day adds up. Repeats: Every week.', due: d(5), priority: 'medium', area: 'Study', pinned: false, project: 'Learning', repeat: '1w', done: false, completedAt: '' },
+    { id: 't_budget', title: 'Review the monthly budget and subscriptions', notes: 'Cancel anything you have not used in 30 days.', due: d(6), priority: 'high', area: 'Personal', pinned: false, project: 'Money & Finance', done: false, completedAt: '' },
+    { id: 't_daytrip', title: 'Plan a weekend day trip', notes: 'Pick somewhere within an hour and check the weather.', due: d(7), priority: 'low', area: 'Personal', pinned: false, project: 'Travel', done: false, completedAt: '' },
+    { id: 't_backup', title: 'Back up laptop and phone photos', notes: 'Save one copy somewhere off the device.', due: d(9), priority: 'medium', area: 'Home', pinned: false, project: 'Home & Life', done: false, completedAt: '' },
+    { id: 't_landing', title: 'Write the first draft of your side project', notes: 'An ugly first draft beats a perfect blank page.', due: d(10), priority: 'medium', area: 'Side Hustle', pinned: false, project: 'Side Project', done: false, completedAt: '' },
     /* Someday */
-    { id: 't_trip', title: 'Take a weekend trip somewhere new', notes: 'Near or far — somewhere you have never woken up before.', due: '', priority: 'medium', area: 'Personal', estimate: 30, pinned: true, project: 'Travel', done: false, completedAt: '' },
-    { id: 't_cook', title: 'Learn to cook three signature dishes', notes: 'Something impressive, something quick, something comforting.', due: '', priority: 'low', area: 'Hobby', estimate: 45, pinned: false, project: 'Home & Life', done: false, completedAt: '' },
-    { id: 't_portfolio', title: 'Create a simple personal website', notes: 'A home for your work, hobbies and contact details.', due: '', priority: 'low', area: 'Side Hustle', estimate: 90, pinned: false, project: 'Side Project', done: false, completedAt: '' },
-    { id: 't_volunteer', title: 'Volunteer for a cause you care about', notes: 'One afternoon a month is enough to start.', due: '', priority: 'low', area: 'Personal', estimate: 60, pinned: false, project: 'Relationships', done: false, completedAt: '' },
-    { id: 't_meditate', title: 'Try a 10-minute guided meditation', notes: 'Sit comfortably. Breathe in for four, out for six.', due: '', priority: 'low', area: 'Care', estimate: 10, pinned: false, project: 'Mindfulness', done: false, completedAt: '' },
+    { id: 't_trip', title: 'Take a weekend trip somewhere new', notes: 'Near or far — somewhere you have never woken up before.', due: '', priority: 'medium', area: 'Personal', pinned: true, project: 'Travel', done: false, completedAt: '' },
+    { id: 't_cook', title: 'Learn to cook three signature dishes', notes: 'Something impressive, something quick, something comforting.', due: '', priority: 'low', area: 'Hobby', pinned: false, project: 'Home & Life', done: false, completedAt: '' },
+    { id: 't_portfolio', title: 'Create a simple personal website', notes: 'A home for your work, hobbies and contact details.', due: '', priority: 'low', area: 'Side Hustle', pinned: false, project: 'Side Project', done: false, completedAt: '' },
+    { id: 't_volunteer', title: 'Volunteer for a cause you care about', notes: 'One afternoon a month is enough to start.', due: '', priority: 'low', area: 'Personal', pinned: false, project: 'Relationships', done: false, completedAt: '' },
+    { id: 't_meditate', title: 'Try a 10-minute guided meditation', notes: 'Sit comfortably. Breathe in for four, out for six.', due: '', priority: 'low', area: 'Care', pinned: false, project: 'Mindfulness', done: false, completedAt: '' },
     /* Done */
-    { id: 't_done_1', title: 'Set three goals for the month', notes: 'Mind, body, craft.', due: d(-1), priority: 'high', area: 'Personal', estimate: 15, pinned: false, project: 'Weekly Planning', done: true, completedAt: d(-1) },
-    { id: 't_done_2', title: 'Finish a 20-minute workout', notes: '', due: d(-1), priority: 'medium', area: 'Health', estimate: 20, pinned: false, project: 'Health & Fitness', done: true, completedAt: d(-1) },
-    { id: 't_done_3', title: 'Read 20 pages', notes: '', due: d(-1), priority: 'low', area: 'Hobby', estimate: 20, pinned: false, project: 'Learning', done: true, completedAt: d(-1) },
-    { id: 't_done_4', title: "Plan the week's meals", notes: 'Three simple dinners and one slow-cooker favourite.', due: d(-2), priority: 'low', area: 'Home', estimate: 25, pinned: false, project: 'Home & Life', done: true, completedAt: d(-2) },
-    { id: 't_done_5', title: 'Send the invoice for the freelance project', notes: 'Follow up if it is unpaid after a week.', due: d(-2), priority: 'high', area: 'Business', estimate: 15, pinned: false, project: 'Side Project', done: true, completedAt: d(-2) },
-    { id: 't_done_6', title: 'Book a weekend walk with friends', notes: '', due: d(-3), priority: 'low', area: 'Personal', estimate: 10, pinned: false, project: 'Relationships', done: true, completedAt: d(-3) },
-    { id: 't_done_7', title: "Review last month's spending", notes: '', due: d(-4), priority: 'medium', area: 'Personal', estimate: 30, pinned: false, project: 'Money & Finance', done: true, completedAt: d(-4) },
-    { id: 't_done_8', title: 'Pay the electricity bill', notes: '', due: d(-5), priority: 'high', area: 'Errands', estimate: 10, pinned: false, project: 'Money & Finance', done: true, completedAt: d(-5) },
-    { id: 't_done_9', title: 'Finish reading Braiding Sweetgrass', notes: '', due: d(-6), priority: 'low', area: 'Hobby', estimate: 30, pinned: false, project: 'Learning', done: true, completedAt: d(-6) },
-    { id: 't_done_10', title: 'Update your résumé with recent wins', notes: 'Numbers, names and outcomes.', due: d(-7), priority: 'medium', area: 'Job', estimate: 40, pinned: false, project: 'Career Growth', done: true, completedAt: d(-7) },
-    { id: 't_done_11', title: 'Deep-clean the kitchen', notes: '', due: d(-8), priority: 'low', area: 'Home', estimate: 45, pinned: false, project: 'Home & Life', done: true, completedAt: d(-8) },
-    { id: 't_done_12', title: 'Try a new recipe', notes: '', due: d(-10), priority: 'low', area: 'Hobby', estimate: 40, pinned: false, project: 'Home & Life', done: true, completedAt: d(-10) },
-    { id: 't_done_13', title: 'Cancel unused subscriptions', notes: '', due: d(-11), priority: 'medium', area: 'Personal', estimate: 15, pinned: false, project: 'Money & Finance', done: true, completedAt: d(-11) },
-    { id: 't_done_14', title: 'Call an old friend', notes: '', due: d(-12), priority: 'low', area: 'Personal', estimate: 20, pinned: false, project: 'Relationships', done: true, completedAt: d(-12) },
-    { id: 't_done_15', title: 'Take a 30-minute walk', notes: '', due: d(-13), priority: 'low', area: 'Health', estimate: 30, pinned: false, project: 'Health & Fitness', done: true, completedAt: d(-13) },
-    { id: 't_done_16', title: 'Organise the photo library', notes: '', due: d(-14), priority: 'low', area: 'Home', estimate: 30, pinned: false, project: 'Home & Life', done: true, completedAt: d(-14) },
-    { id: 't_done_17', title: 'Write a journal entry', notes: 'Three lines is plenty.', due: d(-15), priority: 'low', area: 'Personal', estimate: 10, pinned: false, project: 'Mindfulness', done: true, completedAt: d(-15) },
-    { id: 't_done_18', title: 'Declutter one drawer', notes: '', due: d(-16), priority: 'low', area: 'Home', estimate: 15, pinned: false, project: 'Home & Life', done: true, completedAt: d(-16) }
+    { id: 't_done_1', title: 'Set three goals for the month', notes: 'Mind, body, craft.', due: d(-1), priority: 'high', area: 'Personal', pinned: false, project: 'Weekly Planning', done: true, completedAt: d(-1) },
+    { id: 't_done_2', title: 'Finish a 20-minute workout', notes: '', due: d(-1), priority: 'medium', area: 'Health', pinned: false, project: 'Health & Fitness', done: true, completedAt: d(-1) },
+    { id: 't_done_3', title: 'Read 20 pages', notes: '', due: d(-1), priority: 'low', area: 'Hobby', pinned: false, project: 'Learning', done: true, completedAt: d(-1) },
+    { id: 't_done_4', title: "Plan the week's meals", notes: 'Three simple dinners and one slow-cooker favourite.', due: d(-2), priority: 'low', area: 'Home', pinned: false, project: 'Home & Life', done: true, completedAt: d(-2) },
+    { id: 't_done_5', title: 'Send the invoice for the freelance project', notes: 'Follow up if it is unpaid after a week.', due: d(-2), priority: 'high', area: 'Business', pinned: false, project: 'Side Project', done: true, completedAt: d(-2) },
+    { id: 't_done_6', title: 'Book a weekend walk with friends', notes: '', due: d(-3), priority: 'low', area: 'Personal', pinned: false, project: 'Relationships', done: true, completedAt: d(-3) },
+    { id: 't_done_7', title: "Review last month's spending", notes: '', due: d(-4), priority: 'medium', area: 'Personal', pinned: false, project: 'Money & Finance', done: true, completedAt: d(-4) },
+    { id: 't_done_8', title: 'Pay the electricity bill', notes: '', due: d(-5), priority: 'high', area: 'Errands', pinned: false, project: 'Money & Finance', done: true, completedAt: d(-5) },
+    { id: 't_done_9', title: 'Finish reading Braiding Sweetgrass', notes: '', due: d(-6), priority: 'low', area: 'Hobby', pinned: false, project: 'Learning', done: true, completedAt: d(-6) },
+    { id: 't_done_10', title: 'Update your résumé with recent wins', notes: 'Numbers, names and outcomes.', due: d(-7), priority: 'medium', area: 'Job', pinned: false, project: 'Career Growth', done: true, completedAt: d(-7) },
+    { id: 't_done_11', title: 'Deep-clean the kitchen', notes: '', due: d(-8), priority: 'low', area: 'Home', pinned: false, project: 'Home & Life', done: true, completedAt: d(-8) },
+    { id: 't_done_12', title: 'Try a new recipe', notes: '', due: d(-10), priority: 'low', area: 'Hobby', pinned: false, project: 'Home & Life', done: true, completedAt: d(-10) },
+    { id: 't_done_13', title: 'Cancel unused subscriptions', notes: '', due: d(-11), priority: 'medium', area: 'Personal', pinned: false, project: 'Money & Finance', done: true, completedAt: d(-11) },
+    { id: 't_done_14', title: 'Call an old friend', notes: '', due: d(-12), priority: 'low', area: 'Personal', pinned: false, project: 'Relationships', done: true, completedAt: d(-12) },
+    { id: 't_done_15', title: 'Take a 30-minute walk', notes: '', due: d(-13), priority: 'low', area: 'Health', pinned: false, project: 'Health & Fitness', done: true, completedAt: d(-13) },
+    { id: 't_done_16', title: 'Organise the photo library', notes: '', due: d(-14), priority: 'low', area: 'Home', pinned: false, project: 'Home & Life', done: true, completedAt: d(-14) },
+    { id: 't_done_17', title: 'Write a journal entry', notes: 'Three lines is plenty.', due: d(-15), priority: 'low', area: 'Personal', pinned: false, project: 'Mindfulness', done: true, completedAt: d(-15) },
+    { id: 't_done_18', title: 'Declutter one drawer', notes: '', due: d(-16), priority: 'low', area: 'Home', pinned: false, project: 'Home & Life', done: true, completedAt: d(-16) }
   ];
 
   s.weekItems = [
@@ -4129,9 +4147,7 @@ function todayTaskRow(t) {
       '<div class="task-title">' + esc(t.title) + '</div>' +
       '<div class="task-meta">' + (t.pinned ? '<span class="chip accent">' + ic('pin') + ' Pinned</span>' : '') +
         (t.due ? '<span class="' + dl.cls + '">' + esc(dl.text) + '</span>' : '') +
-        (t.dueTime ? '<span>' + esc(t.dueTime) + '</span>' : '') +
         (t.area ? '<span>' + esc(t.area) + '</span>' : '') +
-        (t.estimate ? '<span>' + t.estimate + ' min</span>' : '') +
         repeatBadgeHTML(t) + '</div>' +
     '</div>' +
     '<div class="task-actions"><button class="btn-icon ' + (t.pinned ? 'pinned' : '') + '" data-act="pinTask" data-id="' + t.id + '" title="' + (t.pinned ? 'Unpin' : 'Pin to today') + '" aria-label="Pin task">' + ic('pin') + '</button></div>' +
@@ -4343,11 +4359,9 @@ function taskRowFull(t) {
       (t.notes ? '<div class="task-notes-prev">' + esc(t.notes) + '</div>' : '') +
       '<div class="task-meta">' +
         (t.due || t.done ? '<span class="' + (dl.cls || '') + '">' + (t.done ? 'Completed ' + (t.completedAt ? fmtRelativeDay(t.completedAt) : '') : esc(dl.text)) + '</span>' : '<span>Someday</span>') +
-        (t.dueTime ? '<span>' + esc(t.dueTime) + '</span>' : '') +
         '<span><i class="prio ' + t.priority + '"></i> ' + cap(t.priority) + '</span>' +
         (t.area ? '<span>' + esc(t.area) + '</span>' : '') +
         (t.project ? '<span class="proj">' + ic('columns') + ' ' + esc(t.project) + '</span>' : '') +
-        (t.estimate ? '<span>' + t.estimate + ' min</span>' : '') +
         repeatBadgeHTML(t) +
         (t.pinned && !t.done ? '<span class="chip accent">' + ic('pin') + ' Pinned</span>' : '') +
       '</div>' +
@@ -4368,8 +4382,6 @@ function renderTasks() {
   const fArea = TASK_AREAS.includes(draft.area) ? draft.area : 'Personal';
   const fProject = draft.project || '';
   const fDue = draft.due !== undefined ? draft.due : defaultDue;
-  const fTime = draft.dueTime || '';
-  const fMins = draft.estimate !== undefined ? draft.estimate : 30;
   const fPriority = ['low', 'medium', 'high'].includes(draft.priority) ? draft.priority : 'medium';
   const fRepeat = normalizeTaskRepeat(draft.repeat || '');
   const fRepeatDays = repeatCustomDays(fRepeat);
@@ -4406,7 +4418,7 @@ function renderTasks() {
     '<form class="task-add-form" onsubmit="quickTaskAdd(event)">' +
       '<div class="tac-row tac-row-top">' +
         '<div class="tac-field tac-task"><label for="quickTaskTitle">Task</label>' +
-          '<div class="tac-title-wrap">' + ic('plus') + '<input class="input t-title" id="quickTaskTitle" name="title" maxlength="160" placeholder="Add a task…  !high  @today  #Job  ^30m  *1w" required autocomplete="off"></div>' +
+          '<div class="tac-title-wrap">' + ic('plus') + '<input class="input t-title" id="quickTaskTitle" name="title" maxlength="160" placeholder="Add a task…  !high  @today  #Job  *1w" required autocomplete="off"></div>' +
         '</div>' +
         '<div class="tac-field tac-notes"><label for="quickTaskNotes">Notes</label><input class="input" id="quickTaskNotes" name="notes" maxlength="600" placeholder="Optional notes for future-you" autocomplete="off"></div>' +
       '</div>' +
@@ -4414,8 +4426,6 @@ function renderTasks() {
         '<div class="tac-field tac-area"><label for="quickTaskArea">Area</label><select class="input select" id="quickTaskArea" name="area">' + TASK_AREAS.map(a => '<option value="' + attr(a) + '"' + (a === fArea ? ' selected' : '') + '>' + esc(a) + '</option>').join('') + '</select></div>' +
         '<div class="tac-field tac-project"><label for="quickTaskProject">Project</label><input class="input" id="quickTaskProject" name="project" list="taskProjectOptions" maxlength="90" placeholder="No project" value="' + attr(fProject) + '" autocomplete="off"><datalist id="taskProjectOptions">' + projects.map(p => '<option value="' + attr(p) + '"></option>').join('') + '</datalist></div>' +
         '<div class="tac-field tac-due"><label for="quickTaskDue">Due</label><input class="input" id="quickTaskDue" type="date" name="due" value="' + attr(fDue) + '" title="Due date — leave blank for Someday" aria-label="Due date"></div>' +
-        '<div class="tac-field tac-time"><label for="quickTaskTime">Time</label><input class="input" id="quickTaskTime" type="time" name="dueTime" value="' + attr(fTime) + '"></div>' +
-        '<div class="tac-field tac-mins"><label for="quickTaskMins">Mins</label><input class="input" id="quickTaskMins" type="number" name="mins" min="0" max="600" step="5" value="' + attr(fMins) + '"></div>' +
         '<div class="tac-field tac-priority"><label for="quickTaskPriority">Priority</label><select class="input select" id="quickTaskPriority" name="priority">' + ['low', 'medium', 'high'].map(p => '<option value="' + p + '"' + (p === fPriority ? ' selected' : '') + '>' + cap(p) + '</option>').join('') + '</select></div>' +
         '<div class="tac-field tac-repeat"><label for="quickTaskRepeat">Repeat</label><select class="input select" id="quickTaskRepeat" name="repeat" onchange="syncRepeatCustom(this)">' + repeatSelectOptions(fRepeat) + '</select></div>' +
         '<div class="tac-field tac-repeat-days"' + (fCustom ? '' : ' hidden') + '><label for="quickTaskRepeatDays">Days</label><input class="input" id="quickTaskRepeatDays" type="number" name="repeatDays" min="1" max="3650" step="1" value="' + attr(fRepeatDays) + '"></div>' +
@@ -4426,7 +4436,7 @@ function renderTasks() {
         '<button type="button" class="tac-chip" data-act="quickDue" data-when="today">Today</button>' +
         '<button type="button" class="tac-chip" data-act="quickDue" data-when="tomorrow">Tomorrow</button>' +
         '<button type="button" class="tac-chip" data-act="quickDue" data-when="nextweek">Next week</button>' +
-        '<span class="tac-hint">Tokens <code>!high</code><code>@today</code><code>@9:30am</code><code>#Job</code><code>^30m</code><code>*1w</code></span>' +
+        '<span class="tac-hint">Tokens <code>!high</code><code>@today</code><code>#Job</code><code>*1w</code></span>' +
       '</div>' +
     '</form>' +
     '<div class="card task-list-card">' + listHTML + '</div>';
@@ -5258,7 +5268,7 @@ function commitQuick(res) {
     const goal = state.settings.waterGoal || 8; const before = waterToday(); const next = Math.min(goal, before + res.glasses); state.care.water[t] = next;
     if (before < goal && next >= goal) { setTimeout(() => { confetti(22); toast('Water goal reached — nicely done.', '💧'); }, 250); } else { toast('Water: ' + before + ' → ' + next + ' of ' + goal + '.', '💧'); }
   } else {
-    state.tasks.push({ id: uid('t'), title: res.title, notes: '', due: res.date || '', dueTime: '', priority: res.date && res.date <= t ? 'medium' : 'low', area: guessTaskArea(res.title), estimate: 30, pinned: false, project: '', done: false, completedAt: '' });
+    state.tasks.push({ id: uid('t'), title: res.title, notes: '', due: res.date || '', priority: res.date && res.date <= t ? 'medium' : 'low', area: guessTaskArea(res.title), pinned: false, project: '', done: false, completedAt: '' });
     toast('Added to Tasks' + (res.date ? ' for ' + dueLabel(res.date).text : ' as a someday task') + '.', '✅');
   }
 }
@@ -5346,7 +5356,7 @@ function deleteHabit(id) {
 function parseTaskTitleTokens(raw) {
   const t = todayKey();
   let text = ' ' + String(raw || '').replace(/\s+/g, ' ').trim() + ' ';
-  const out = { title: '', priority: '', area: '', due: '', dueTime: '', estimate: '', repeat: '' };
+  const out = { title: '', priority: '', area: '', due: '', repeat: '' };
   text = text.replace(/(?:^|\s)\*(\d+)\s*([dwmy])(?=\s|$)/gi, (all, num, unit) => {
     const n = Math.max(1, parseInt(num, 10)); unit = unit.toLowerCase();
     if (unit === 'm') out.repeat = '1m';
@@ -5362,18 +5372,6 @@ function parseTaskTitleTokens(raw) {
     if (!found) return all;
     out.area = found;
     return ' ';
-  });
-  text = text.replace(/(?:^|\s)\^(\d+(?:\.\d+)?)\s*(m|min|mins|minutes|h|hr|hrs|hours)?(?=\s|$)/gi, (all, num, unit) => {
-    const val = parseFloat(num); const u = (unit || 'm').toLowerCase();
-    out.estimate = String(clamp(Math.round(/^h/i.test(u) ? val * 60 : val), 0, 600));
-    return ' ';
-  });
-  text = text.replace(/(?:^|\s)@(\d{1,2})(?::(\d{2}))?\s*(am|pm)?(?=\s|$)/gi, (all, hh, mi, ap) => {
-    let h = parseInt(hh, 10); const m = parseInt(mi || '0', 10); const mer = (ap || '').toLowerCase();
-    if (mer === 'pm' && h < 12) h += 12;
-    if (mer === 'am' && h === 12) h = 0;
-    if (h >= 0 && h <= 23 && m >= 0 && m <= 59) { out.dueTime = pad(h) + ':' + pad(m); return ' '; }
-    return all;
   });
   text = text.replace(/(?:^|\s)@(today|tmr|tmrw|tomorrow|nextweek)(?=\s|$)/gi, (all, word) => {
     const w = word.toLowerCase();
@@ -5407,8 +5405,8 @@ function nextRepeatCopy(t) {
   if (!parseTaskRepeat(t.repeat)) return null;
   const nextDue = nextRepeatDue(t.due, t.repeat);
   return {
-    id: uid('t'), title: t.title, notes: t.notes || '', due: nextDue, dueTime: t.dueTime || '',
-    priority: t.priority || 'medium', area: t.area || 'Personal', estimate: Number(t.estimate) || 0,
+    id: uid('t'), title: t.title, notes: t.notes || '', due: nextDue,
+    priority: t.priority || 'medium', area: t.area || 'Personal',
     pinned: !!t.pinned, project: t.project || '', repeat: normalizeTaskRepeat(t.repeat), done: false, completedAt: ''
   };
 }
@@ -5421,15 +5419,13 @@ function quickTaskAdd(event) {
   const area = tok.area || (f.elements.area ? f.elements.area.value : '') || 'Personal';
   const project = f.elements.project ? f.elements.project.value.trim() : '';
   const due = tok.due !== '' ? tok.due : (f.elements.due ? f.elements.due.value || '' : '');
-  const dueTime = tok.dueTime || (f.elements.dueTime ? f.elements.dueTime.value || '' : '');
-  const estimate = tok.estimate !== '' ? Number(tok.estimate) : clamp(parseInt(f.elements.mins ? f.elements.mins.value : '', 10) || 0, 0, 600);
   const priority = tok.priority || (f.elements.priority ? f.elements.priority.value || 'medium' : 'medium');
   const repeat = tok.repeat || repeatFromForm(f.elements.repeat, f.elements.repeatDays);
   const t = todayKey();
-  state.tasks.push({ id: uid('t'), title: title, notes: notes, due: due, dueTime: dueTime, priority: priority, area: area, estimate: estimate, pinned: false, project: project, repeat: repeat, done: false, completedAt: '' });
+  state.tasks.push({ id: uid('t'), title: title, notes: notes, due: due, priority: priority, area: area, pinned: false, project: project, repeat: repeat, done: false, completedAt: '' });
   const target = !due ? 'someday' : (due <= t ? 'today' : 'upcoming');
   if (ui.taskFilter !== 'all' && ui.taskFilter !== target) ui.taskFilter = target;
-  ui.quickAddDraft = { filter: ui.taskFilter, area: area, project: project, due: due, dueTime: dueTime, estimate: estimate, priority: priority, repeat: repeat };
+  ui.quickAddDraft = { filter: ui.taskFilter, area: area, project: project, due: due, priority: priority, repeat: repeat };
   afterChange();
   const titleInput = document.querySelector('.task-add-form input[name="title"]');
   const notesInput = document.querySelector('.task-add-form input[name="notes"]');
@@ -5448,7 +5444,7 @@ function toggleTask(id) {
 }
 function openTaskModal(t) {
   const editing = !!t;
-  const due = t ? t.due || '' : todayKey(); const dueTime = t ? t.dueTime || '' : ''; const priority = t ? t.priority : 'medium'; const area = t ? t.area || 'Personal' : 'Personal';
+  const due = t ? t.due || '' : todayKey(); const priority = t ? t.priority : 'medium'; const area = t ? t.area || 'Personal' : 'Personal';
   const repeat = t ? normalizeTaskRepeat(t.repeat || '') : '';
   const isCustomRepeat = repeat.startsWith('custom:');
   const repeatDays = repeatCustomDays(repeat);
@@ -5460,10 +5456,8 @@ function openTaskModal(t) {
       '<div class="field span-2"><label>Task</label><input class="input" name="title" required maxlength="160" value="' + attr(editing ? t.title : '') + '" placeholder="What needs doing?" autocomplete="off"></div>' +
       '<div class="field span-2"><label>Notes <span class="muted">(optional)</span></label><textarea class="textarea" name="notes" maxlength="600" placeholder="Anything future-you should know?">' + esc(editing ? t.notes || '' : '') + '</textarea></div>' +
       '<div class="field"><label>Due date</label><input class="input" type="date" name="due" value="' + due + '"></div>' +
-      '<div class="field"><label>Time <span class="muted">(optional)</span></label><input class="input" type="time" name="dueTime" value="' + attr(dueTime) + '"></div>' +
       '<div class="field"><label>Area</label><select class="select" name="area">' + areas.map(a => '<option ' + (a === area ? 'selected' : '') + '>' + esc(a) + '</option>').join('') + '</select></div>' +
       '<div class="field"><label>Priority</label><select class="select" name="priority">' + ['low', 'medium', 'high'].map(p => '<option value="' + p + '" ' + (p === priority ? 'selected' : '') + '>' + cap(p) + '</option>').join('') + '</select></div>' +
-      '<div class="field"><label>Estimate (minutes)</label><input class="input" type="number" name="estimate" min="0" max="600" step="5" value="' + (editing ? t.estimate || 30 : 30) + '"></div>' +
       '<div class="field"><label>Project / list <span class="muted">(optional)</span></label><input class="input" name="project" maxlength="90" placeholder="No project" value="' + attr(editing ? t.project || '' : '') + '"></div>' +
       '<div class="field"><label>Repeat <span class="repeat-preview"' + (repeatPreview ? '' : ' hidden') + '>' + (repeatPreview ? '↻ ' + esc(repeatPreview) : '') + '</span></label><select class="select" name="repeat" onchange="syncRepeatCustom(this)">' + repeatSelectOptions(repeat) + '</select></div>' +
       '<div class="field repeat-days-field"' + (isCustomRepeat ? '' : ' hidden') + '><label>Repeat every (days)</label><input class="input" type="number" name="repeatDays" min="1" max="3650" step="1" value="' + repeatDays + '" oninput="syncRepeatCustom(this.form.elements.repeat)"></div>' +
@@ -5479,12 +5473,12 @@ function openTaskModal(t) {
 function saveTask(event) {
   event.preventDefault(); const f = event.target; const id = f.elements.id.value;
   const title = f.elements.title.value.trim(); if (!title) { toast('Give this task a short name.', '✍️'); return; }
-  const notes = f.elements.notes.value.trim(); const due = f.elements.due.value || ''; const dueTime = f.elements.dueTime ? f.elements.dueTime.value || '' : ''; const priority = f.elements.priority.value || 'medium'; const area = f.elements.area.value || 'Personal';
-  const estimate = clamp(parseInt(f.elements.estimate.value, 10) || 0, 0, 600); const pinned = f.elements.pinned.checked;
+  const notes = f.elements.notes.value.trim(); const due = f.elements.due.value || ''; const priority = f.elements.priority.value || 'medium'; const area = f.elements.area.value || 'Personal';
+  const pinned = f.elements.pinned.checked;
   const project = f.elements.project ? f.elements.project.value.trim() : '';
   const repeat = repeatFromForm(f.elements.repeat, f.elements.repeatDays);
-  if (id) { const t = state.tasks.find(x => x.id === id); if (t) Object.assign(t, { title, notes, due, dueTime, priority, area, estimate, pinned, project, repeat }); }
-  else state.tasks.push({ id: uid('t'), title, notes, due, dueTime, priority, area, estimate, pinned, project, repeat, done: false, completedAt: '' });
+  if (id) { const t = state.tasks.find(x => x.id === id); if (t) { Object.assign(t, { title, notes, due, priority, area, pinned, project, repeat }); delete t.dueTime; delete t.estimate; } }
+  else state.tasks.push({ id: uid('t'), title, notes, due, priority, area, pinned, project, repeat, done: false, completedAt: '' });
   closeModal(); syncTaskFilterWithTask(due); afterChange(); toast(id ? 'Task updated.' : 'Task added.', '✅');
 }
 function syncTaskFilterWithTask(due) {
@@ -5998,7 +5992,7 @@ function resetFinish() {
   let added = 0;
   if (d.addTasks && priorities.length) {
     const nextMon = shiftKey(startOfWeekKey(), 7);
-    priorities.forEach(p => { state.tasks.push({ id: uid('t'), title: p, notes: 'From your weekly reset', due: nextMon, dueTime: '', priority: 'medium', area: 'Reset', estimate: 30, pinned: true, project: '', done: false, completedAt: '' }); added++; });
+    priorities.forEach(p => { state.tasks.push({ id: uid('t'), title: p, notes: 'From your weekly reset', due: nextMon, priority: 'medium', area: 'Reset', pinned: true, project: '', done: false, completedAt: '' }); added++; });
   }
   ui.resetStep = null; ui.resetDraft = null;
   afterChange();
@@ -6993,11 +6987,19 @@ function renderTodayLull() {
           '<span class="lull-breathe-foot"><b>inhale</b><small>' + (cyclesToday ? cyclesToday + ' cycles today' : 'tap to open care') + '</small></span>' +
         '</button>' +
         '<div class="lull-vital-col">' +
-          '<button type="button" class="lull-vital lull-habits" data-act="go" data-view="habits" title="See today’s habits and streaks" style="--p:' + hPct + '%">' +
-            '<span class="lull-habits-top"><b>Habits</b><small>' + (hs.length ? doneH + ' of ' + hs.length + ' done today' : 'No habits today') + '</small></span>' +
-            '<span class="lull-habits-count"><b>' + doneH + '</b><small>/ ' + hs.length + '</small></span>' +
+          '<section class="lull-vital lull-habits' + (hs.length && doneH === hs.length ? ' is-all-done' : '') + '" style="--p:' + hPct + '%">' +
+            '<button type="button" class="lull-habits-go" data-act="go" data-view="habits" title="Open habits and streaks">' +
+              '<span class="lull-habits-top"><b>Habits</b><small>' + (hs.length ? (doneH === hs.length ? 'all done ✨' : hPct + '% today') : 'none today') + '</small></span>' +
+              '<span class="lull-habits-count"><b>' + doneH + '</b><small>/' + hs.length + '</small></span>' +
+            '</button>' +
+            '<div class="lull-habits-orbs" role="group" aria-label="Toggle today’s habits">' +
+              (hs.length ? hs.slice(0, 6).map(h => {
+                const done = habitDoneToday(h);
+                return '<button type="button" class="lh-orb' + (done ? ' done' : '') + '" data-act="toggleHabitDate" data-id="' + h.id + '" data-date="' + t + '" title="' + attr(h.name + (done ? ' — done' : ' — tap to check in')) + '" aria-label="' + attr(h.name) + '" aria-pressed="' + (done ? 'true' : 'false') + '"><span class="lh-emo">' + h.emoji + '</span></button>';
+              }).join('') : '<button type="button" class="lh-orb lh-orb-add" data-act="go" data-view="habits">+ Add</button>') +
+            '</div>' +
             '<span class="lull-habits-bar" aria-hidden="true"><i></i></span>' +
-          '</button>' +
+          '</section>' +
           '<button type="button" class="lull-vital lull-streak" data-act="go" data-view="habits" title="See habits and streaks">' +
             '<span class="lull-ring" style="--p:' + Math.min(100, Math.round(streak / 30 * 100)) + '"><b>' + streak + '</b></span><small>day streak</small>' +
           '</button>' +
