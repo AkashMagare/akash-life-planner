@@ -23,20 +23,20 @@ Life Planner brings your tasks, habits, goals, calendar, week plan, journal, sel
 
 | Space | What it does |
 | --- | --- |
-| **Today** | Live clock (tap to pause/reset), next-up bar, focus timer with 25/50-minute dial and **Begin focus / Reset**, four generative Web Audio soundscapes (Rainfall, Window rain, Ocean hush, Night static), daily intention, day-at-a-glance counters, tappable water vessel, breathing orb, one-hour Do Not Disturb, day-streak ring, today's rhythm timeline, promises, habits and sleep snapshot. |
+| **Today** | Live clock (tap to pause/reset), next-up bar, focus timer with 25/50-minute dial and **Begin focus / Reset**, four generative Web Audio soundscapes (Rainfall, Window rain, Ocean hush, Night static), daily intention, day-at-a-glance counters, tappable water vessel, breathing orb, a Habits progress widget, day-streak ring, "Empty your head" capture, the "Little things that count" habits list and today's promises. |
 | **Calendar** | Monthly calendar, add/edit/delete events with title, date, start/end time, category, location and notes. Colour-coded categories, day agenda modal and one-tap back to today. |
 | **Week plan** | A tray of flexible cards with time estimates and colour categories. Drag or tap cards onto days, set per-day capacity, and see how full each day really is. |
-| **Tasks** | Today, Upcoming, Someday, Done and All views; due date and time, priority, area, project/list, time estimate, pinned flag and notes. Inline add, edit, move to tomorrow, complete and delete. |
+| **Tasks** | Today, Upcoming, Someday, Done and All views. A quick-add card with Task and Notes plus Area, Project, Due, Time, Mins, Priority and Repeat; quick due buttons and title shortcuts (`!high`, `@today`, `@9:30am`, `#Job`, `^30m`, `*1w`). Recurring tasks (daily, every 2 days, weekly, monthly or custom days) leave a completed copy in Done and create the next one, with repeat badges in rows and editable Repeat in the task modal. Inline edit, move to tomorrow, complete and delete. |
 | **Habits** | Daily and weekday-scheduled habits with emoji, colour, completion history, streaks and a one-tap check-in. |
-| **Goals & garden** | Goals with target, current progress, unit, why it matters and deadline. Log progress, run the yearly "what if" simulator and watch your garden grow. |
+| **Goals** | Goals with target, current progress, unit, why it matters and deadline. Log progress, run the yearly "what if" simulator and watch your garden grow. |
 | **Journal** | A mood face (5 moods), a one-line entry and three good things for any day. Browse your month at a glance, jump between days and clear or rewrite entries. |
-| **Care** | Water intake toward your daily goal, sleep hours with a restedness label, and a guided 4-7-8 breathing orb that counts your cycles. |
+| **Care** | Water intake toward your daily goal and a guided 4-7-8 breathing orb that counts your cycles. |
 | **Money** | Monthly budgets, expense tracking with 8 categories, month navigation, quick add and five currencies (₹ default, $, €, £, ¥) with rupee-first formatting for Indian users. |
 | **Notes** | Sticky notes in five paper colours, pin to top, search, edit and delete. |
 | **Library** | Want-to-read, currently reading and finished shelves. Log pages quickly (+10 or custom), finish a book, start the next one and see reading progress. |
 | **Vision board** | Vision cards with hand-painted generative artwork or your own image, a "next tiny step" that can be ticked done, pinning and editing. |
 | **Weekly reset** | A guided reset ritual: what went well, what to let go, three priorities for next week and a word for the week. Finishing creates pinned tasks for Monday and keeps a history of past resets. |
-| **Trophies** | 36 achievements to unlock, plus levels, XP and a streak ring that fills as you show up for your habits. |
+| **Trophies** | 34 achievements to unlock, plus levels, XP and a streak ring that fills as you show up for your habits. |
 | **Settings** | Profile name, six themes, custom accent, background photo, currency, water goal, **Lock planner now**, Google Drive sync, backup export/import, reload sample and start fresh. |
 
 ### Quick capture
@@ -71,10 +71,10 @@ Press **`N`** anywhere (outside a text field) to open quick capture.
 A fresh install opens with a ready-made, universal sample planner so every space is alive immediately:
 
 - **37 tasks** (19 open, 18 done) across 10 projects — Career Growth, Health & Fitness, Money & Finance, Learning, Relationships, Travel, Home & Life, Side Project, Mindfulness and Weekly Planning
-- **7 daily habits** — reading, movement, water, meditation, sleep, a skill and connecting with people
+- **7 daily habits** — reading, movement, water, meditation, stretching, a skill and connecting with people
 - **6 goals** — books, movement hours, journal lines, new places, savings and shared meals
 - **16 calendar events**, **7 week-plan cards** and **8 journal pages**
-- **Care entries** for water, sleep and breathing; a **₹45,000 monthly budget** with sample expenses
+- **Care entries** for water and breathing; a **₹45,000 monthly budget** with sample expenses
 - **4 notes**, **8 books** on the shelves, **5 vision cards** and a **past weekly reset**
 
 Every sample date is calculated relative to today. Go to **Settings → Reload sample** to restore it (your profile name is kept), or **Start fresh** to begin with an empty planner.
@@ -122,7 +122,7 @@ Your data belongs to you:
 | Google Drive copy (optional) | `life-planner.json` in your Drive app-data folder |
 | Sync preference flag | `localStorage` under `life-planner-g-on` |
 | Backup export | `life-planner-backup-YYYY-MM-DD.json`, `app: "life-planner"`, version 2 |
-| Offline cache | Service worker cache `life-planner-v2` |
+| Offline cache | Service worker cache `life-planner-v4` |
 
 - **No backend, no analytics, no tracking, no ads.** The welcome screen is a client-side gate built into the static page, so it keeps casual eyes out on your device but is not server-side authentication. The only external requests are Google's sign-in script (loaded for the optional Google button) and the Google Drive API when you connect; the embedded font needs no network at all.
 - **Export** in Settings downloads a complete JSON backup of every space and setting. **Import** restores a Life Planner backup and rejects unrelated files.
@@ -135,7 +135,7 @@ Your data belongs to you:
 .
 ├─ index.html              ← the entire planner (HTML + CSS + JS inline, ~0.6 MB)
 ├─ manifest.webmanifest    ← installable PWA manifest (“Life Planner”)
-├─ sw.js                   ← offline service worker (cache life-planner-v2)
+├─ sw.js                   ← offline service worker (cache life-planner-v4)
 ├─ _headers                ← optional cache headers for Netlify-style hosts
 ├─ .nojekyll               ← tells GitHub Pages to serve every file as-is
 ├─ favicon.ico
@@ -152,4 +152,4 @@ Your data belongs to you:
 
 ## Built with
 
-Hand-crafted vanilla HTML, CSS and JavaScript — no frameworks, no bundler, no runtime dependencies. Plus Jakarta Sans (variable) is embedded in `index.html` under the SIL Open Font License. The Today dashboard, generative Web Audio soundscapes, SVG artwork, theme system and all 36 trophies are original to this project.
+Hand-crafted vanilla HTML, CSS and JavaScript — no frameworks, no bundler, no runtime dependencies. Plus Jakarta Sans (variable) is embedded in `index.html` under the SIL Open Font License. The Today dashboard, generative Web Audio soundscapes, SVG artwork, theme system and all 34 trophies are original to this project.
