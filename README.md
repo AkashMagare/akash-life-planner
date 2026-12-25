@@ -81,7 +81,7 @@ Every sample date is calculated relative to today. Go to **Settings → Reload s
 
 ## Open it
 
-- **Try the live demo:** the published GitHub Pages site (see **Settings → Pages**)
+- **Live site:** publish this folder with [GitHub Pages](#publish-on-github-pages), then open the URL GitHub gives you.
 - **Offline / local:** double-click `index.html` and sign in on the welcome screen. Everything except Google sign-in works immediately, including saving to browser storage. Use **Settings → Lock planner now** to return to the welcome screen.
 - **Installable PWA / Google sign-in:** serve the folder over `http://localhost` or `https://`:
   ```bash
